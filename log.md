@@ -1245,3 +1245,11 @@ Verified: footnote integrity on every page, all keys in the bib, no duplicates, 
 **References (bib 359 → 367).** Added 8 verified entries (`robinson2009citysim`, `nouvel2015simstadt`, `chen2017citybes`, `ait2026disheatlib`, `schiefelbein2019pycity`, `scutari2010bnlearn`, `hyndman2026fpppy`, `sokol2017bayesianarchetypes`).
 
 **Verified:** local verification script confirms 367 bib entries, 0 duplicate keys, balanced `{}`, 0 footnote mismatches across all 56 chapter/appendix pages, all 8 new keys cited, resolving internal links/anchors on all modified pages, valid `flowchart` Mermaid blocks without HTML tags in node labels, and `link_glossary.py --dry` / `link_models.py --dry` reporting `links 0`.
+
+## 2026-11-30 (Release v3.6)
+
+**Why.** Barton asked for the v3.6 entry after PR #74 merged (`74b957b`).
+
+**Changes.** Appendix C has a 3.6 entry covering PR #73 (2026-11-22) and PR #74 (2026-11-24), both merged after 3.5. `notes_version` and `notes_version_date` in `_config.yml` and the README Status line now read 3.6 / 30 November 2026. Counts: 44 section pages (unchanged), 367 bib entries, 55 entries in `_data/models.yml`, 202 in `_data/institutes.yml`.
+
+**Still to do after merge:** tag the merge commit and run `gh release create v3.6 --target main --title "Version 3.6" --notes-file notes.md` (CONTRIBUTING.md).

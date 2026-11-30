@@ -3,7 +3,7 @@ title: Appendix C — Version History
 parent: Appendices
 nav_order: 3
 status: reviewed
-last_reviewed: 2026-11-20
+last_reviewed: 2026-11-30
 ---
 
 # Appendix C — Version History
@@ -21,6 +21,24 @@ These notes are revised continuously, so there are two ways to trace what change
 "Last reviewed" on each page is a separate signal. It is set by hand when someone has checked the page's content, so it can be older than the page's most recent edit.
 
 ---
+
+## 3.6 — 30 November 2026
+
+44 section pages, 367 references, 55 models in the model index, 202 institutions in the research-institutes index.
+
+**New**
+- [§4.1](../chapter-4-directions/4-1-off-the-shelf-fms.html#companion-playground-benchmark-swiss-electricity-load-and-german-solar-pv) The notes' own benchmark: Module 1 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/) runs zero-shot time-series foundation models (Chronos-Bolt, Chronos-2 with and without weather, TimesFM 2.5, TiRex) against last-week, ridge and LightGBM baselines on full-year 2019 day-ahead forecasts of Swiss electricity load and German solar PV, with runtime, GPU energy, reduced-precision trade-offs and accuracy at peaks, in daytime and on negative outputs
+- [§4.9](../chapter-4-directions/4-9-ecosystem.html#a-worked-example-error-along-a-chain) A measured forecast-to-balancing-cost chain from the same run: Chronos-Bolt has lower error than LightGBM on Swiss load yet a higher annual balancing cost, and adding weather to Chronos-2 roughly halves the balancing cost on German solar PV
+- Mechanism diagrams: [§2.3.2](../chapter-2-fm-foundations/2-3-choosing-a-basic-element.html#232-basic-elements-for-buildings) shows why the power-grid bus passes all four basic-element requirements while each building candidate fails or trades one off; [§2.7.1](../chapter-2-fm-foundations/2-7-1-fusion-strategies.html) shows early, intermediate and late fusion; the [§5.1](../chapter-5-case-study/5-1-roadmap.html) roadmap now groups its steps into three validation tiers (grounded in precedent, partial precedent, open scientific bets)
+
+**Revised**
+- [§2.7.1](../chapter-2-fm-foundations/2-7-1-fusion-strategies.html) FiLM conditioning now has energy evidence: capacity-conditioned multi-station PV forecasting and behaviour-conditioned residential load. The pairing table says that conditioning a pretrained load model on real building-register attributes is still untested
+- [§4.3](../chapter-4-directions/4-3-llm-agents-for-simulation.html#tests-against-real-energy-and-climate-surveys) Results from the full text of Wang, Pawlak & Sivakumar (2025): how closely language models reproduce the distribution of heating and retrofit choices compared with a mixed-logit model, and how that varies between household subgroups
+- §4.1 restores, from the full text of Spoek et al. v2, the critical-difference ranking of TabPFN-TS and Chronos-2 on the Munich and Flensburg networks and the calibration finding that Chronos-2 under-covers the upper tail
+- Primary sources for CitySim, SimStadt, CityBES, DisHeatLib and pyCity (§3.2, §3.4); Hyndman et al.'s chapter on foundation forecasting models (§4.1); bnlearn as a classical Bayesian-network baseline (§2.8); Sokol et al. (2017) on Bayesian residential archetypes (§4.2)
+- §2.4.1, §4.1 and Appendix D record that TimesFM 3.0's weights carry a non-commercial licence (still no paper)
+- Glossary: multimodal fusion
+- Page status: 51 complete pages promoted from draft to reviewed. §4.1–§4.4 and §4.9 stay draft until their open items are done
 
 ## 3.5 — 20 November 2026
 

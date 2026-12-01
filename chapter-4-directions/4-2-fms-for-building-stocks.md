@@ -3,7 +3,7 @@ title: "4.2 FMs for Whole Building Stocks"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 2
 status: draft
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 ---
 
 # 4.2 Foundation Models for Whole Building Stocks
@@ -36,6 +36,25 @@ A dated search on arXiv (title and abstract: "building stock" with "foundation m
 **Corpus composition.** An architecture comparison spanning RNNs through fine-tuned open-source time-series FMs, run on ComStock-derived commercial-building data, found that dataset heterogeneity and architecture affected post-training performance more than parameter count — isolated by comparing two curated ComStock subsets equal in size and region but differing in building-type diversity.[^bose2024rnnstofm] That is a finding about what a *pretraining corpus drawn from a stock* needs to contain, not a demonstration of a model that treats the stock itself as the unit — but it is directly relevant to the "what pretraining objective" and "what corpus composition" questions any stock-level FM would face first.
 
 **Residential buildings, including European ones.** [BuildingsBench](../appendices/d-model-index.html#buildingsbench) pretrains on Buildings-900K, about 900,000 simulated buildings drawn from both ResStock and ComStock, and tests the pretrained models [zero-shot](../appendices/a-glossary.html#zero-shot) on real buildings.[^emami2023buildingsbench] The real residential test set includes 713 sampled households from Low Carbon London, 255 homes in Edinburgh (IDEAL) and one household near Paris (Sceaux), so a stock-pretrained model has already been tested on European homes. The result splits by building type. On commercial buildings its largest pretrained [transformer](../appendices/a-glossary.html#transformer) reaches a normalised RMSE of 13.31% against 16.68% for a persistence baseline (repeating recent load). On residential buildings it reaches 79.34% against 77.88% for persistence, so it does **not** beat the simple baseline (figures from the project's repository, read 20 October 2026). The authors' own summary is "promising results for commercial buildings" and "areas of improvement for residential buildings". This fits the pattern in [§2.4.5](../chapter-2-fm-foundations/2-4-5-load-forecasting-fms.html): pretrained models do well on aggregated load and less reliably on a single building.
+
+## Companion playground benchmark: tabular FMs on municipal stock EUI
+
+To benchmark tabular FMs ([§2.4.4](../chapter-2-fm-foundations/2-4-4-tabular-fms.html)) on an open municipal registry without meter-derived data leakage (using only building type, log floor area, year built, number of buildings, and coordinates), Module 2 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module2.html) evaluates `TabPFN v2` (11.1M) and `TabICLv2` (28.5M) against linear regression and GBDTs on **Chicago Energy Benchmarking (2021–2022, ~2,500 buildings per year)** across random CV, temporal repeat/unseen splits, and `community_area` spatial holdouts:
+
+| Model | CV Random MAE (kBtu/ft²) | CV R² (2022) | CV Stock Bias (%) | Temporal Repeat MAE | Temporal Unseen MAE | Spatial Holdout MAE | Peak VRAM (GB) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linear regression | 27.54 | — | +0.19 | 26.44 | 29.99 | 28.97 | 0.00 |
+| LightGBM | 27.52 | — | +0.64 | **19.06** | 29.44 | 28.61 | 0.00 |
+| XGBoost | 26.85 | — | +1.58 | 19.67 | 29.21 | 27.29 | 0.00 |
+| CatBoost | 26.34 | — | +2.17 | 21.53 | 28.39 | 27.24 | 0.00 |
+| [TabPFN v2](../appendices/d-model-index.html#tabpfn-v2) (11.1M) | 25.68 | — | **-0.72** | 23.01 | **27.92** | 26.73 | 0.78 |
+| **TabICLv2** (28.5M) | **25.42** | — | -5.94 | 22.95 | 28.51 | **26.68** | 2.71 |
+
+Three practical stock-modelling takeaways emerge:
+
+- **Small-sample efficiency and unseen-building transfer.** On the 2022 cross-validation split (`2,532` buildings), `TabPFN v2` (`25.5 kBtu/ft²` MAE, `R² = 0.31` vs. `0.28` gradient boosting and `0.29` random forest) trained on `500` buildings matches a random forest trained on `2,000`. Across years, GBDTs excel only on **repeat buildings** (`LightGBM 19.06` by memorising building attributes across years), whereas `TabPFN v2` (`27.92`) and `TabICLv2` (`26.68`) lead on genuinely unseen buildings and held-out community areas, with `TabICLv2` reaching `80.4%` empirical 80%-interval coverage against `LightGBM`'s `64.0%`.
+- **Per-building accuracy ≠ stock-total bias.** Default `TabICLv2` has the lowest per-building CV MAE (`25.42`) yet exhibits a **`-5.94%`** floor-area-weighted stock energy bias (against `-0.72%` for `TabPFN v2` and `+0.64%` for `LightGBM`), meaning stock-level totals must be audited directly rather than inferred from per-building MAE.
+- **The missing-feature ceiling dominates.** Across every model family in the 2022 benchmark, `R²` stays between `0.23` (OLS) and `0.31` (`TabPFN v2`) because operational schedules, HVAC system state, and occupancy are absent from public municipal registries.
 
 ## Residential and European stock data
 

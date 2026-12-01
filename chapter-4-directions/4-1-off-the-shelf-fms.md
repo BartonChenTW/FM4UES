@@ -3,7 +3,7 @@ title: "4.1 Using Existing FMs Off the Shelf"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 1
 status: draft
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 ---
 
 # 4.1 Using Existing Foundation Models Off the Shelf
@@ -15,7 +15,7 @@ The most useful direction to a practitioner today, and the one requiring the lea
 {: .fs-6 .fw-300 }
 
 {: .note }
-**Partial.** Two worked examples with reported numbers are below — a published evaluation on district heating and the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/)'s reproducible full-year benchmark on Swiss electricity load and German solar PV — together with a table of which inputs each model accepts. What is still missing is extending the companion playground benchmark to a single-building electricity series.
+**Partial.** Worked examples with measured numbers are below — a published evaluation on district heating and the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module1.html)'s reproducible benchmarks on Swiss national electricity load, German solar PV (2019 and a post-release 2026 hold-out), and three individual buildings in Konstanz — together with a table of which inputs each model accepts. What remains open is evaluating a real NWP weather forecast on a recent single-building series and testing static metadata passed as a constant covariate.
 
 1. TOC
 {:toc}
@@ -65,6 +65,31 @@ Three empirical takeaways follow from the run:
 2. **Weather covariates sharpen peaks more than averages.** Supplying measured Open-Meteo temperature and shortwave radiation to `Chronos-2` trims overall load MAPE modestly (`3.9% → 3.8%`, `242.0 MW`), but cuts **Peak-5% MAE** during the highest-demand hours from `185.7` to `170.5 MW` (an upper bound, since measured rather than forecast weather is used).
 3. **Irradiance-driven PV fails without exogenous weather.** On German solar PV, every univariate zero-shot FM (`MAE 1,061.6–1,318.6 MW`, `nMAE 22.2–27.6%`) loses to trained `LightGBM` (`681.1 MW`, `14.2%`) and `Ridge` (`781.6 MW`, `16.3%`) by 26–48%, and unclipped outputs go negative on 26.0% of hours for `TiRex` and 9.4% for `Chronos-Bolt`. Conditioning **`Chronos-2 + weather`** halves solar MAE to `545.5 MW` (`11.4%` nMAE), beating `LightGBM`. On inference cost, `fp16` precision halves `Chronos-Bolt` peak VRAM (`4.92 → 2.59 GB`) and cuts GPU energy from `197.6` to `80.3 J` at identical `254.5 MW` load MAE on the Turing GPU.
 
+A follow-up post-release hold-out on **179 days of 2026 German solar PV** (`1 June – 26 November 2026`, Energy-Charts output, issued at `12:00 UTC` the day before; `02b_recent_holdout_solar.ipynb` on [Module 1](https://bartonchentw.github.io/FM4UES-playground/module1.html)) removes any 2019 pretraining-overlap concern and separates real weather forecasts (archived Open-Meteo Previous Runs) from measured weather: `Chronos-2 + forecast weather` reaches `11.2%` nMAE vs. `10.3%` with measured weather and `20.8%` univariate, while capacity-scaled `LightGBM` reaches `12.0%` (`11.7%` measured, `21.8%` without weather). Archived NWP forecasts retain 92–97% of the measured-weather gain, 2019 model rankings hold out-of-sample, and failing to divide by installed PV capacity causes trained `LightGBM` to under-forecast total energy by `17.9%` (`20.0%` nMAE) under fleet growth.
+
+### Single-building electricity benchmark: where spatial aggregation ends
+
+To test directly whether national-load accuracy holds at individual buildings, Module 1 (`03_single_building_benchmark.ipynb`) evaluates the same pipeline day-ahead over **365 days (`2016-10-01` to `2017-09-30`)** on three metered Konstanz buildings from the Open Power System Data Household dataset (hourly diff from cumulative kWh counters, trained `Ridge` / `LightGBM` fit on `2016-01` to `2016-09`, paired with Konstanz Open-Meteo weather and an AR(1) synthetic NWP-noise sensitivity):
+
+| Model | Residential 5 nMAE (%) / Peak-5% (kW) | Residential 4 nMAE (%) / Peak-5% (kW) | Industrial 1 nMAE (%) / Peak-5% (kW) | Res5 / Res4 / Ind1 CRPS (kW) |
+| :--- | ---: | ---: | ---: | ---: |
+| Last week | 59.7 / **0.604** | 54.5 / **1.119** | 17.6 / 13.57 | — |
+| Ridge (+ weather & lags) | 46.1 / 0.620 | 42.2 / 1.203 | 18.8 / 11.95 | — |
+| LightGBM (+ weather & lags) | 43.4 / 0.636 | 38.5 / 1.477 | 18.8 / 11.24 | 0.094 / 0.145 / 4.31 |
+| TimesFM 2.5 (200M) | 41.6 / 0.653 | 37.3 / 1.180 | 11.9 / 7.71 | 0.089 / 0.132 / 2.67 |
+| TiRex (35M) | 41.4 / 0.657 | 36.1 / 1.135 | 12.0 / 8.83 | 0.087 / 0.126 / 2.69 |
+| Chronos-Bolt (base) | 41.3 / 0.655 | 36.2 / 1.151 | 11.8 / 7.47 | 0.088 / 0.126 / 2.64 |
+| Chronos-2 (univariate) | **41.1** / 0.639 | 36.1 / 1.153 | 11.6 / 7.56 | **0.087** / 0.125 / 2.61 |
+| **Chronos-2 + weather** | 41.4 / 0.652 | **35.5** / 1.179 | **11.4** / **6.81** | **0.087** / **0.122** / **2.56** |
+| Chronos-2 + noisy weather | 41.5 / 0.652 | 35.9 / 1.159 | 11.5 / 6.82 | 0.088 / 0.124 / 2.60 |
+
+Four findings sharpen [§2.4.5](../chapter-2-fm-foundations/2-4-5-load-forecasting-fms.html)'s aggregation split:
+
+- **A 3× to 11× jump in normalised error.** Compared with Swiss national load (`3.8–4.2%` nMAE), normalised error rises roughly threefold on the industrial plant (`Industrial 1`, mean `34.4 kW`, `11.4–12.0%` nMAE) and nine- to eleven-fold on single dwellings (`Residential 4`, mean `0.50 kW` with PV + heat pump, `35.5–37.3%`; `Residential 5`, mean `0.32 kW`, `41.1–41.6%`).
+- **Median FMs miss dwelling peaks; adaptive context helps non-stationary plants.** On both single dwellings, every model's Peak-5% MAE (`0.636–0.657 kW` on `Residential 5`; `1.135–1.477 kW` on `Residential 4`) is slightly *worse* than repeating `Last week` (`0.604` and `1.119 kW`) because stochastic appliance spikes sit outside past series history. Conversely, on `Industrial 1`, zero-shot FMs cut error well below `LightGBM` (`11.4–12.0%` vs. `18.8%`) and nearly halve Peak-5% MAE (`6.81–7.71` vs. `11.24 kW`), partly because the 9-month `January–September 2016` training window omits winter regimes while a `2,048 h` rolling context adapts immediately.
+- **Weather covariates help only where electric heating or PV is present.** Measured weather adds no accuracy on `Residential 5` (`41.4%` vs. `41.1%` univariate) and yields a small reduction on `Residential 4` (`35.5%` vs. `36.1%`, retaining most of that margin at `35.9%` under synthetic NWP noise) and on `Industrial 1` peaks (`6.81` vs. `7.56 kW`).
+- **Unclipped negative predictions reappear on intermittent net load.** On `Residential 4` (`21.6%` zero-import hours during midday PV surplus), unclipped forecasts go negative on `12.8%` of hours for `TiRex`, `6.3%` for `Chronos-Bolt`, and `6.0%` for `LightGBM`, whereas `Chronos-2` univariate and `TimesFM 2.5` stay non-negative (`0.0%`).
+
 ## Which covariates each model accepts
 
 The worked example uses one covariate, ambient temperature. A building or district forecast usually has three more candidates: calendar features (hour, weekday, holidays), a weather forecast, and fixed facts about the building such as floor area or heating type. Whether a model can use each one depends on the kind of covariate, and the models differ more here than anywhere else ([§2.4.1](../chapter-2-fm-foundations/2-4-1-time-series-fms.html)). A **past-only** covariate is known up to the present but not over the forecast horizon (measured weather). A **known-future** covariate is available over the horizon (a weather forecast, the calendar). A **static** covariate does not change over time (building metadata).
@@ -96,8 +121,8 @@ Accepting a covariate is not the same as using it well. On synthetic series with
 
 ## What would still need to be added here
 
-- Extending the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/) benchmark from national load and solar PV to a single-building electricity series, comparing each model with and without a real (rather than measured) weather forecast as covariate.
-- The comparison above is for one carrier (heat) on two networks. Published numbers for electricity, from single households to whole grids, are collected in [§2.4.5](../chapter-2-fm-foundations/2-4-5-load-forecasting-fms.html). They show zero-shot models doing well on aggregated load and less reliably for a single building.
+- Extending the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module1.html)'s single-building electricity benchmark (which uses historical archive weather with synthetic AR(1) noise) to a post-release single-building series paired with archived real NWP weather forecasts.
+- The comparison above is for one carrier (heat) on two networks. Published numbers for electricity, from single households to whole grids, are collected in [§2.4.5](../chapter-2-fm-foundations/2-4-5-load-forecasting-fms.html), and the companion playground confirms the same aggregation gap directly across Konstanz buildings.
 - A test of whether building metadata helps when passed as a constant series to a model that does not document static covariates.
 
 [^spoek2026tabpfndh]: Spoek, B., Ben Hicham, K. K., Derzsi, K. et al. (2026). [Systematic evaluation of TabPFN-TS and Chronos-2 for zero-shot heat load forecasting in district heating networks](https://doi.org/10.1016/j.egyai.2026.100942). *Energy and AI*, 26, 100942. arXiv:2608.20024.

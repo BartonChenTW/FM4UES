@@ -4,7 +4,7 @@ parent: "2.4 Existing FMs Relevant to Energy"
 grand_parent: Chapter 2 — Foundation Knowledge of FMs
 nav_order: 2
 status: reviewed
-last_reviewed: 2026-10-29
+last_reviewed: 2026-12-01
 ---
 
 # 2.4.2 Power-Grid Foundation Models (First Released Models, Moving Fast)
@@ -37,6 +37,8 @@ During 2026 the idea became working, released software. Several pretrained model
 **Announced, not yet published: DynaGridFM.** In October 2026 GE Vernova Advanced Research announced a two-year, $3.43 million project, funded by the US agency ARPA-E under its Vision OPEN 2024 programme, with GE Vernova Grid Software, Pacific Northwest National Laboratory and Georgia Tech. It aims at a multi-task model that looks ahead over several operating intervals on transmission grids with AC and DC links and many inverter-based resources, flags likely voltage violations and stability risks, and recommends actions that GPU-based grid optimisers then check. That would make it the first grid model here aimed at dynamics and stability rather than power flow. No paper, data, architecture or results had been published by 29 October 2026, so it is not in [Appendix D](../appendices/d-model-index.html).[^gevernova2026dynagridfm]
 
 One caution carries over from earlier learning-to-optimise work: on two years of real operating data from Uruguay's grid, learned dispatch models showed a significant increase in prediction error compared with synthetic inputs.[^boero2025orpd] Results on benchmark grids do not yet show performance in real operation.
+
+**Playground verification on `GENCO Base` contingencies.** Module 4 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module4.html) independently evaluates the released 20.1M `GENCO Base` checkpoints on held-out `gridfm-datakit` contingency test splits (IEEE 30-bus and 118-bus $N-1$ PF and multi-outage $N-k$ OPF). On AC-OPF, GENCO cuts cost optimality gap well below a DC linearisation (`0.144%` vs. `8.141%` on 30-bus; `1.537%` vs. `4.812%` on 118-bus) and enforces `0.00%` voltage-magnitude and active-power bound violations by construction; however, soft reactive (`0.07–0.20%`) and branch thermal (`0.55–0.84%`) violations remain, worst nodal mismatch on 118-bus OPF reaches `204.9 MW` (concentrated at slack bus 69, which accounts for `38%` of nodes above `10 MW` error), and batched 118-bus OPF speedup over the recorded classical AC solver drops from `54.0×` forward-only (`3.0 ms/solve`) to `11.2×` end-to-end (`14.5 ms/solve`) once per-scenario graph construction is counted — leaving GENCO suited for fast screening or warm-starting paired with a post-hoc feasibility check ([§2.8](2-8-ues-fm-evaluation-criteria.html)).
 
 ## Trained on a real national grid: RTE and EnerGNN
 

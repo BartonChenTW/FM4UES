@@ -3,7 +3,7 @@ title: "4.9 A Future Ecosystem of UES FMs"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 9
 status: draft
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 redirect_from:
   - /chapter-4-directions/4-11-ecosystem.html
 ---
@@ -117,7 +117,24 @@ Two findings change how such a chain should be built:
 - **The most accurate forecast is not always the best input.** In a forecasting-and-scheduling competition, stochastic optimisation over forecast ensembles cut energy costs by at least 2% compared with deterministic approaches, showing that the most accurate point forecast does not necessarily give the best result downstream.[^bergmeir2025predictoptimize] This is why the interface table above asks for distributions, not points.
 - **A foundation model in the chain can be tuned for the decision.** [Fine-tuning](../appendices/a-glossary.html#fine-tuning) the [Moirai](../appendices/d-model-index.html#moirai) time-series foundation model for the downstream dispatch cost rather than for forecast accuracy lowered average daily cost by 9.45% in a building dispatch problem.[^beichter2025decisionfocused] This is the closest published precedent for coupling a foundation model to a decision; extending it to a multi-carrier hub, where errors in several carriers' forecasts interact through conversion and storage, has not been done.
 
-Module 1 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/) illustrates the same accuracy–cost split directly on 365 days of 2019 day-ahead forecasts ([§4.1](4-1-off-the-shelf-fms.html#companion-playground-benchmark-swiss-electricity-load-and-german-solar-pv)), scoring each forecast against a stylised asymmetric balancing penalty (`80 EUR/MWh` for upward shortfall and `40 EUR/MWh` for downward surplus). On Swiss electricity load, `Chronos-Bolt` achieves lower point MAE than trained `LightGBM (+ weather & lags)` (`254.5` vs `268.0 MW`) yet incurs a *higher* annual balancing penalty (`136.8` vs `132.3 MEUR/yr`) because of asymmetric under-forecast errors. Conditioning `Chronos-2` on weather lowers the annual penalty to `127.2 MEUR/yr` on Swiss load, and from `547.5` to `270.3 MEUR/yr` on German solar PV (against `412.7 MEUR/yr` for `LightGBM`).
+Module 1 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module1.html) illustrates the same accuracy–cost split directly on 365 days of 2019 day-ahead forecasts ([§4.1](4-1-off-the-shelf-fms.html#companion-playground-benchmark-swiss-electricity-load-and-german-solar-pv)), scoring each forecast against a stylised asymmetric balancing penalty (`80 EUR/MWh` for upward shortfall and `40 EUR/MWh` for downward surplus). On Swiss electricity load, `Chronos-Bolt` achieves lower point MAE than trained `LightGBM (+ weather & lags)` (`254.5` vs `268.0 MW`) yet incurs a *higher* annual balancing penalty (`136.8` vs `132.3 MEUR/yr`) because of asymmetric under-forecast errors. Conditioning `Chronos-2` on weather lowers the annual penalty to `127.2 MEUR/yr` on Swiss load, and from `547.5` to `270.3 MEUR/yr` on German solar PV (against `412.7 MEUR/yr` for `LightGBM`).
+
+To test how forecast errors interact across carriers in a coupled system, Module 1 (`04_multicarrier_hub_dispatch.ipynb`) extends that chain to a **50-building district [energy hub](../appendices/a-glossary.html#energy-hub)** over 365 days (`2016-03-12` to `2017-03-11`), constructed from Konstanz residential electricity (`253.9 MWh/yr`), heat-pump electricity converted to thermal space-heating demand via $\text{COP}(T_t) = \text{clip}(2.0 + 0.08 T_t, 1.8, 4.5)$ (`703.5 MWh_th/yr`), and rooftop PV (`464.5 MWh/yr`). A rolling two-stage HiGHS LP commits a day-ahead electricity schedule (`120`/`180 EUR/MWh` ToU import, `50 EUR/MWh` export) in Stage 1 and re-optimises a `300 kW_th` heat pump, `500 kW_th` backup gas boiler (`65 EUR/MWh_fuel`, $\eta = 0.90$), `250 kWh` battery, and `600 kWh_th` thermal tank (carried continuously across all 365 days) in Stage 2 under asymmetric electrical balancing (`+80 EUR/MWh` shortfall, `-40 EUR/MWh` surplus spread):
+
+| Model | Elec / Heat / PV MAE (kW) | Total Cost (EUR/yr) | Regret vs. Oracle (EUR/yr) | RT Imbalance (MWh) | Gas / HP Heat (MWh_th) | No-Storage Regret (EUR/yr) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Oracle (perfect foresight)** | 0 / 0 / 0 | **32,706** | **0** | 0.0 | 104.5 / 622.4 | 0 (cost 42,176) |
+| **LightGBM (+ weather & lags)** | 8.73 / 28.69 / **19.28** | **50,973** | **+18,267** (+55.9%) | 140.7 | 194.7 / 527.3 | +27,398 |
+| [Chronos-2](../appendices/d-model-index.html#chronos-2) + weather | 8.21 / **27.39** / 19.97 | 53,931 | +21,225 (+64.9%) | **137.9** | 242.4 / 477.2 | +30,392 |
+| [Chronos-Bolt](../appendices/d-model-index.html#chronos-bolt) (base) | 8.28 / 29.09 / 24.19 | 58,280 | +25,574 (+78.2%) | 173.6 | 259.1 / 459.9 | +35,357 |
+| Chronos-2 (univariate) | **8.15** / 28.29 / 26.21 | 62,091 | +29,385 (+89.8%) | 189.8 | 268.3 / 449.7 | +38,873 |
+| Last week | 12.16 / 39.90 / 31.71 | 63,362 | +30,656 (+93.7%) | 253.2 | 203.7 / 517.0 | +43,887 |
+
+Three ecosystem lessons follow directly from the coupled dispatch run:
+
+1. **Cross-carrier accuracy beats lower single-metric imbalance.** `Chronos-2 + weather` incurs slightly *less* real-time electrical imbalance (`137.9` vs. `140.7 MWh/yr`) and lower electricity and heat MAE than `LightGBM`, yet costs **`+2,958 EUR/yr` more**: because `LightGBM` times PV slightly better (`19.28` vs. `19.97 kW`), Stage 2 shifts less winter heating from the efficient heat pump onto the backup gas boiler (`194.7` vs. `242.4 MWh_th`). Without weather covariates, univariate `Chronos-2` incurs `+8,159 EUR/yr` extra dispatch regret over `Chronos-2 + weather`.
+2. **Heat forecast errors spill into electricity balancing.** Isolating heat-only errors (with oracle electricity and PV) still generates **`3,158 EUR/yr`** of regret for `Chronos-2 + weather` (`14.5%` of component sum; `3,305 EUR/yr` for `LightGBM`) because inaccurate heat forecasts mis-schedule heat-pump electricity draw.
+3. **Physical storage buffers model errors.** Removing the battery and thermal tank leaves all models with `+27,398` to `+43,887 EUR/yr` of regret; the storage pair absorbs **`24.4–33.3%`** of forecast-error cost (`30.2%` for `Chronos-2 + weather`, `33.3%` for `LightGBM`). Because this district profile scales one metered home ×50 without cross-household diversity smoothing, percentage regret acts as an upper bound for a heterogeneous 50-building district.
 
 ## Three shapes it could take
 
@@ -139,7 +156,7 @@ Module 1 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4
 
 ## What would still need to be added here
 
-- Extending the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/)'s single-carrier balancing-cost chain (above) to a multi-carrier hub dispatch LP/[MILP](../appendices/a-glossary.html#milp), measuring how forecast errors in heat and electricity interact across conversion and storage. The published single-building precedent is above.
+- Extending the companion playground's multi-carrier dispatch LP above from a ×50 scaled single household to a diverse multi-building stock with distribution-network power/heat constraints, and testing decision-focused fine-tuning[^beichter2025decisionfocused] or quantile/stochastic Stage-1 scheduling across all three streams.
 - Whether the interface problem should be logged as an open gap of its own in [Chapter 6](../chapter-6-outlook/6-1-open-gaps.html).
 
 [^alfalouji2023cosimulation]: Alfalouji, Q., Schranz, T., Falay, B. et al. (2023). [Co-simulation for buildings and smart energy systems — A taxonomic review](https://doi.org/10.1016/j.simpat.2023.102770). *Simulation Modelling Practice and Theory*, 126, 102770.

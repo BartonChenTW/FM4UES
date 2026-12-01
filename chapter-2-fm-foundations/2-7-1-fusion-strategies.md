@@ -4,7 +4,7 @@ parent: "2.7 Multimodal Models"
 grand_parent: Chapter 2 — Foundation Knowledge of FMs
 nav_order: 1
 status: reviewed
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-01
 ---
 
 # 2.7.1 Fusion Strategies: Where and How Modalities Are Combined
@@ -109,7 +109,7 @@ Building attributes are fixed, weather is hourly, meters may report every 15 min
 
 [§2.7](2-7-multimodal-models.html#time-series-with-text) found that reported multimodal gains can come from something other than the added modality. The studies there suggest three cheap checks for any fused UES model:
 
-1. **Beat the best single-modality model.** Removing the language model from three LLM-based forecasters did not degrade them.[^tan2024lmuseful] The comparison has to be with a strong series-only foundation model, not a weak baseline.
+1. **Beat the best single-modality model.** Removing the language model from three LLM-based forecasters did not degrade them.[^tan2024lmuseful] The comparison has to be with a strong series-only foundation model, not a weak baseline. Module 3 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module3.html) makes the same point for Chicago building EUI: fusing zoom-19 overhead imagery lifts linear `Ridge` `R²` from `0.051` to `0.094`, yet adds zero gain over `TabPFN v2` (`0.182 → 0.173/0.182`), which already captures neighbourhood context from tabular coordinates and type.
 2. **Shuffle the second modality.** Swapping each row's text for any other text, even empty text, changed error by less than 0.5% on one benchmark.[^sridhar2026textsensitivity] For electricity prices, feeding the text of a different day reversed the gain.[^yi2026traceepf] For buildings, the analogue is to give each meter series another building's attributes: a model that really uses them should get worse.
 3. **Report results by what is available.** Score buildings with full, partial and no attributes separately, so that a gain on the well-documented minority is not mistaken for a gain everywhere.
 

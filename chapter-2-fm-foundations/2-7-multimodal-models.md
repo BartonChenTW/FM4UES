@@ -4,7 +4,7 @@ parent: Chapter 2 — Foundation Knowledge of FMs
 has_children: true
 nav_order: 7
 status: reviewed
-last_reviewed: 2026-10-20
+last_reviewed: 2026-12-01
 ---
 
 # 2.7 Multimodal Models: Combining Time Series with Other Kinds of Data
@@ -87,7 +87,7 @@ Solar forecasting is where this is furthest along, because a camera or satellite
 - **Baguan-solar** fuses a global weather foundation model's forecasts with high-resolution satellite imagery for kilometre-scale, 24-hour irradiance forecasts. It reports 16% lower error than baselines including the ECMWF forecast, and has been in operational use since July 2025.[^ma2026baguansolar]
 - Paired data is the bottleneck: the authors of one sky-image dataset note that "there are few publicly available standardized benchmark datasets for image-based solar forecasting".[^nie2023skippd]
 
-In weather, multimodality is the norm: [Aurora](../appendices/d-model-index.html#aurora) is pretrained on more than a million hours of diverse geophysical data ([§2.4.3](2-4-3-clean-energy-forecasting-fms.html)),[^bodnar2025aurora] and Aardvark Weather goes further, ingesting observations directly and producing both gridded and local station forecasts in one model.[^allen2025aardvark] For buildings, one study used a vision-language model to read roof age and building density from satellite images and estimate urban heat demand from them. It predicts annual demand rather than a time series, but shows images being turned into building attributes.[^thota2026heatprompt]
+In weather, multimodality is the norm: [Aurora](../appendices/d-model-index.html#aurora) is pretrained on more than a million hours of diverse geophysical data ([§2.4.3](2-4-3-clean-energy-forecasting-fms.html)),[^bodnar2025aurora] and Aardvark Weather goes further, ingesting observations directly and producing both gridded and local station forecasts in one model.[^allen2025aardvark] For buildings, one study used a vision-language model to read roof age and building density from satellite images and estimate urban heat demand from them. It predicts annual demand rather than a time series, but shows images being turned into building attributes.[^thota2026heatprompt] Module 3 of the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module3.html) tests both vision encoders and overhead-tabular fusion directly: on 20 cm IGN rooftop PV screening, a frozen Earth-observation linear probe (`SatlasPretrain` Swin-V2-Base, `0.880 F1`, encoding at `~0.3–1.4 J/img` on EuroSAT) outperforms zero-shot local VLMs (`Qwen2.5-VL-3B` `0.750 F1`; `SmolVLM-500M` `0.690 F1` with `90%` bare-roof false positives) at `~140–650×` lower GPU energy, while `Qwen2.5-VL-3B` reaches `100%` exact match across 60 synthetic EPC/utility-bill fields; and across 600 Chicago buildings, adding Esri zoom-19 overhead imagery to registry attributes yields zero gain over `TabPFN v2` (`R² = 0.182 → 0.173/0.182`), pointing again to indoor HVAC, schedules and occupancy hidden from above.
 
 ### Time series with text
 

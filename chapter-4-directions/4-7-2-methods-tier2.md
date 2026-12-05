@@ -4,7 +4,7 @@ parent: "4.7 A Proposed Development Path"
 grand_parent: Chapter 4 — Directions for FMs in UES
 nav_order: 2
 status: reviewed
-last_reviewed: 2026-10-29
+last_reviewed: 2026-12-01
 redirect_from:
   - /07-methods-tier2.html
   - /chapter-4-directions/4-9-2-methods-tier2.html
@@ -45,7 +45,7 @@ The power-systems community has developed this thoroughly and the lessons transf
 
 This is where a foundation-model framing earns its name. Reported results in power systems: LG-HGNN generalises to thousands of unseen N-1 contingency topologies without retraining, with up to 190× speedup versus interior-point solvers before power-flow correction and over 10× after, on GOC 2000-bus systems.[^wen2026lghgnn]
 
-Also relevant: topology-informed GNNs are described as very friendly to transfer to a new topology with slight modification of the pre-trained graph filter, with a short re-training step on new post-contingency data quickly restoring accuracy.[^arowolo2026gnnopf]
+Also relevant: topology-informed GNNs are described as very friendly to transfer to a new topology with slight modification of the pre-trained graph filter, with a short re-training step on new post-contingency data quickly restoring accuracy.[^arowolo2026gnnopf] In the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module4.html)'s evaluation of `GENCO Base` on IEEE 118-bus AC-OPF contingencies, mean nodal mismatch `|ΔP|` rises with contingency severity from `1.084 MW` (line-intact) and `1.205 MW` ($N-1$) to `1.519 MW` ($N-2..10$, cost gap `1.208% → 1.593%`), while batched speedup falls from `54.0×` forward-only (`3.0 ms`) to `11.2×` end-to-end (`14.5 ms`) once graph construction is included — underscoring both contingency-depth degradation and full-pipeline timing.
 
 **For multi-carrier systems this has not been done.** That is the gap [Chapter 5](../chapter-5-case-study/index.html) addresses.
 

@@ -3,7 +3,7 @@ title: "6.1 Open Gaps"
 parent: Chapter 6 — Outlook
 nav_order: 1
 status: reviewed
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-06
 redirect_from: /10-open-gaps.html
 ---
 
@@ -66,6 +66,10 @@ Every existing energy foundation model represents what a system *is* or *does*. 
 
 No published study tests whether a pretrained or fine-tuned energy foundation model memorises or leaks the households and buildings it was trained on. The attacks exist and work on smaller models trained on meter data: [membership inference](../appendices/a-glossary.html#membership-inference) against deep load forecasters,[^johansson2025tsmia] property inference from query access alone,[^aly2026propertyinference] reconstruction of training data in federated load forecasting,[^meijer2025tsinverse] and membership inference against models fine-tuned on meter data from public pretrained weights.[^taleb2026lbrm] EU guidance makes such testing the evidence that a model trained on personal data can be treated as anonymous.[^edpb2024aimodels] The contribution would be a structured privacy audit of an energy foundation model fine-tuned on household meter data, using openly licensed data such as Low Carbon London so that the audit itself can be shared ([§4.8.1](../chapter-4-directions/4-8-building-it.html#data-that-cannot-leave-its-owner)). Ranked by defensibility, it sits with G4 and G10, ahead of G5: the attacks, the open data and the legal test all exist, so the work is to apply them. It is numbered G11, added in v3.3, so that the existing labels do not change.
 
+### G12 — Coupled ecosystem interfaces and error propagation {#g12}
+
+Weather, renewable, load and grid foundation models are maturing on separate [basic elements](../appendices/a-glossary.html#basic-element), so near-term adoption takes the shape of a federation passing physical quantities across model boundaries ([§4.9](../chapter-4-directions/4-9-ecosystem.html)). Point forecast accuracy does not predict downstream operational cost: in a renewable-scheduling competition, stochastic optimisation over forecast ensembles cut costs by at least 2% compared with deterministic scheduling,[^bergmeir2025predictoptimize] and decision-focused [fine-tuning](../appendices/a-glossary.html#fine-tuning) of [Moirai](../appendices/d-model-index.html#moirai) for downstream dispatch cut average daily building cost by 9.45%.[^beichter2025decisionfocused] On a 50-building multi-carrier [energy hub](../appendices/a-glossary.html#energy-hub), the companion playground shows heat-forecast errors spilling through heat-pump electricity draw into real-time balancing (`3,158 EUR/yr` heat-only regret) and reverses point-accuracy rankings (`LightGBM` beats `Chronos-2 + weather` on annual cost despite higher electricity and heat MAE, [§4.9](../chapter-4-directions/4-9-ecosystem.html#a-worked-example-error-along-a-chain)). Established [co-simulation](../appendices/a-glossary.html#co-simulation) standards (FMI, HELICS, mosaik) standardise signal exchange, but no ML-ready interface schema preserves uncertainty and cross-carrier covariance across FMs, and no coupled benchmark scores stacked errors through a downstream dispatch or sizing solver. Ranked by defensibility, G12 sits alongside G4 and G10, ahead of G5: the component models, co-simulation templates and solvers already exist.
+
 [^lin2024tsfmbuilding]: Lin, X., Prabowo, A., Razzak, I. et al. (2024). [Exploring capabilities of time series foundation models in building analytics](https://arxiv.org/abs/2411.08888). arXiv:2411.08888.
 [^shin2019zoning]: Shin, M., Haberl, J. S. (2019). [Thermal zoning for building HVAC design and energy simulation: A literature review](https://doi.org/10.1016/j.enbuild.2019.109429). *Energy and Buildings*, 203, 109429.
 [^ji2026gpuflexibility]: Ji, Y., Crozier, C., Liska, M. (2026). [Quantifying and Attributing Power Flexibility from GPU-Heavy Data Centers](https://arxiv.org/abs/2603.27831). arXiv:2603.27831.
@@ -79,7 +83,9 @@ No published study tests whether a pretrained or fine-tuned energy foundation mo
 [^ledee2025messurrogate]: Lédée, F., Crawford, C., Evins, R. (2025). [Improved surrogate modeling for multi-energy system design: Model architecture, sampling and scaling choices](https://doi.org/10.1016/j.apenergy.2025.125812). *Applied Energy*, 390, 125812.
 [^sharif2021renovationvae]: Sharif, S. A., Hammad, A., Eshraghi, P. (2021). [Generation of whole building renovation scenarios using variational autoencoders](https://doi.org/10.1016/j.enbuild.2020.110520). *Energy and Buildings*, 230, 110520.
 [^gasse2019learn2branch]: Gasse, M., Chételat, D., Ferroni, N. et al. (2019). [Exact combinatorial optimization with graph convolutional neural networks](https://arxiv.org/abs/1906.01629). NeurIPS 2019. arXiv:1906.01629.
-[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). arXiv:2610.06447.
+[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). Accepted at the TS-LIMITS Workshop at NeurIPS 2026. arXiv:2610.06447.
+[^bergmeir2025predictoptimize]: Bergmeir, C., de Nijs, F., Genov, E. et al. (2025). [Predict+Optimize problem in renewable energy scheduling](https://doi.org/10.1109/ACCESS.2025.3555393). *IEEE Access*, 13, 60064–60087. arXiv:2212.10723.
+[^beichter2025decisionfocused]: Beichter, M., Friederich, N., Pinter, J. et al. (2025). [Decision-focused fine-tuning of time series foundation models for dispatchable feeder optimization](https://doi.org/10.1016/j.egyai.2025.100533). *Energy and AI*, 21, 100533. arXiv:2503.01936.
 
 ---
 [← Previous: Chapter 6 — Outlook](index.html) · [Back to Chapter 6](index.html) · [Next: 6.2 How to Contribute →](6-2-how-to-contribute.html)

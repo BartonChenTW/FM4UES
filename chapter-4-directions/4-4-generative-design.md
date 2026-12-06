@@ -2,8 +2,8 @@
 title: "4.4 Generative Design"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 4
-status: draft
-last_reviewed: 2026-10-20
+status: reviewed
+last_reviewed: 2026-12-06
 ---
 
 # 4.4 Generative Design
@@ -29,7 +29,7 @@ This distinction matters because it changes what the model needs to represent. T
 
 Generative design for energy systems is the design-space analogue of what diffusion and other generative models already do for images[^ho2020ddpm] and molecules:[^hoogeboom2022edm] propose plausible new instances rather than only score given ones. No existing energy foundation model surveyed in [§2.4](../chapter-2-fm-foundations/2-4-existing-fms-relevant-to-energy.html) attempts this for multi-carrier hub design; it is a genuinely open direction rather than an established one.
 
-**The searches.** The first search, on arXiv on 19 September 2026, combined "generative design" with "energy system", "energy hub" or "power system", plus a pass for diffusion models. The second, on 20 October 2026, extended it on arXiv to diffusion, GAN, variational-autoencoder, language-model and graph-generative methods combined with [energy hubs](../appendices/a-glossary.html#energy-hub), multi-energy systems, microgrids, district heating and grid planning, and added OpenAlex for journal papers. Neither found a generative model of energy-hub or multi-energy configurations or sizing. The second search did find work on the two sub-problems below.
+**The searches.** The first search, on arXiv on 19 September 2026, combined "generative design" with "energy system", "energy hub" or "power system", plus a pass for diffusion models. The second, on 20 October 2026, extended it on arXiv to diffusion, GAN, variational-autoencoder, language-model and graph-generative methods combined with [energy hubs](../appendices/a-glossary.html#energy-hub), multi-energy systems, microgrids, district heating and grid planning, and added OpenAlex for journal papers (a follow-up arXiv check on 6 December 2026 returned 0 new matching papers). Neither found a generative model of energy-hub or multi-energy configurations or sizing. The second search did find work on the two sub-problems below.
 
 ## The adjacent-domain precedent, and how close it already is
 
@@ -74,7 +74,7 @@ None of these has been applied to energy-hub design. Together they give a concre
 
 ## What would still need to be added here
 
-- A generative model that proposes energy-hub or multi-energy configurations at all; none was found on 20 October 2026.
+- A generative model that proposes energy-hub or multi-energy configurations at all; none was found on 20 October 2026 or in a follow-up check on 6 December 2026.
 - A test of the generator-plus-estimator pattern with a cost objective, which would answer whether Wu & Wang's approach transfers.
 - A corpus of solved hub-design problems, in the graph form above, from which such a model could learn.
 

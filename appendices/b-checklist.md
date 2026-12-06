@@ -3,7 +3,7 @@ title: Appendix B — Pre-Project Checklist
 parent: Appendices
 nav_order: 2
 status: reviewed
-last_reviewed: 2026-09-11
+last_reviewed: 2026-12-06
 redirect_from: /appendix-b-checklist.html
 ---
 
@@ -25,6 +25,10 @@ redirect_from: /appendix-b-checklist.html
 11. **Is this genuinely multi-task, or is it a transferable [surrogate](a-glossary.html#surrogate) being called a [foundation model](a-glossary.html#foundation-model)?** ([§2.1](../chapter-2-fm-foundations/2-1-what-defines-an-fm.html#surrogates-vs-fms))
 12. What survives if the trained model is thrown away? (Usually: the dataset, the benchmark, the representation.)
 13. Has someone already done this in power systems? *(Frequently, yes — check [§2.4.2](../chapter-2-fm-foundations/2-4-2-power-grid-fms.html) first.)*
+14. **If combining modalities, does the fused model beat the strongest single-modality model and degrade under a modality-shuffle test?** ([§2.7.1](../chapter-2-fm-foundations/2-7-1-fusion-strategies.html#checking-that-the-fusion-does-anything))
+15. **Does lower point forecast error actually reduce downstream dispatch or design cost?** ([§2.8](../chapter-2-fm-foundations/2-8-ues-fm-evaluation-criteria.html), [§4.9](../chapter-4-directions/4-9-ecosystem.html#a-worked-example-error-along-a-chain))
+16. If trained or [fine-tuned](a-glossary.html#fine-tuning) on household meter data, has the model passed a privacy and memorisation audit before sharing? ([§4.8.1](../chapter-4-directions/4-8-building-it.html#data-that-cannot-leave-its-owner), [G11](../chapter-6-outlook/6-1-open-gaps.html#g11))
+17. Do the pretrained weight and training-corpus licences permit your target deployment (commercial, production, or redistribution)? ([§2.4.1](../chapter-2-fm-foundations/2-4-1-time-series-fms.html), [§4.8.1](../chapter-4-directions/4-8-building-it.html#data-that-cannot-leave-its-owner))
 
 ---
 [← Previous: Appendix A — Glossary](a-glossary.html) · [Next: Appendix C — Version History →](c-version-history.html) · [Back to Appendices](index.html) · [Back to Home](../index.html)

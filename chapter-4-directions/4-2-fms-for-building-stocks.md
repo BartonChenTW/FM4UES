@@ -2,8 +2,8 @@
 title: "4.2 FMs for Whole Building Stocks"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 2
-status: draft
-last_reviewed: 2026-12-01
+status: reviewed
+last_reviewed: 2026-12-06
 ---
 
 # 4.2 Foundation Models for Whole Building Stocks
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-01
 {% include page-status.html %}
 
 {: .note }
-**Partial.** A dated search (below) confirms no stock-level [foundation model](../appendices/a-glossary.html#foundation-model) has been published. What does exist is covered here: models pretrained on simulated building stocks and tested on real homes, including European ones; the residential and European datasets; and established methods for combining a stock-level model with a building-level one. The comparison against the four requirements is these notes' own analysis.
+**Scope.** A dated search (below) confirms no stock-level [foundation model](../appendices/a-glossary.html#foundation-model) has been published. What does exist is covered here: models pretrained on simulated building stocks and tested on real homes, including European ones; the residential and European datasets; the companion playground's tabular FM benchmark on municipal building EUI; and established methods for combining a stock-level model with a building-level one. The comparison against the four requirements is these notes' own analysis.
 
 1. TOC
 {:toc}
@@ -31,7 +31,7 @@ The stock-level representation in [§2.3.3](../chapter-2-fm-foundations/2-3-choo
 
 ## What exists, and what it does not establish
 
-A dated search on arXiv (title and abstract: "building stock" with "foundation model", "pretrained", "pretraining" or "transfer learning"; ResStock, ComStock or End-Use Load Profiles with foundation-model and generative terms; residential and European stock terms), extended to OpenAlex for journal papers and run on 20 October 2026, confirms there is no published stock-level foundation model. A first search, on arXiv only on 19 September 2026, gave the same answer. Several models do pretrain on a stock and forecast individual buildings, and those are the closest grounding for what a stock-level model would need to handle.
+A dated search on arXiv (title and abstract: "building stock" with "foundation model", "pretrained", "pretraining" or "transfer learning"; ResStock, ComStock or End-Use Load Profiles with foundation-model and generative terms; residential and European stock terms), extended to OpenAlex for journal papers and run on 20 October 2026 (re-checked on arXiv on 6 December 2026: 0 new matching papers), confirms there is no published stock-level foundation model. A first search, on arXiv only on 19 September 2026, gave the same answer. Several models do pretrain on a stock and forecast individual buildings, and those are the closest grounding for what a stock-level model would need to handle.
 
 **Corpus composition.** An architecture comparison spanning RNNs through fine-tuned open-source time-series FMs, run on ComStock-derived commercial-building data, found that dataset heterogeneity and architecture affected post-training performance more than parameter count — isolated by comparing two curated ComStock subsets equal in size and region but differing in building-type diversity.[^bose2024rnnstofm] That is a finding about what a *pretraining corpus drawn from a stock* needs to contain, not a demonstration of a model that treats the stock itself as the unit — but it is directly relevant to the "what pretraining objective" and "what corpus composition" questions any stock-level FM would face first.
 

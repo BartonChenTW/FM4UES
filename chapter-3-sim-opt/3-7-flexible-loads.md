@@ -3,7 +3,7 @@ title: "3.7 Flexible Loads: EV Charging, Data Centres and Heat Pumps"
 parent: Chapter 3 — Simulation and Optimisation in UES
 nav_order: 7
 status: reviewed
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-06
 ---
 
 # 3.7 Flexible Loads: EV Charging, Data Centres and Heat Pumps
@@ -102,10 +102,10 @@ These notes read the literature as follows:
 [^ashok2026whatifbench]: Ashok, A., Parmar, M., Goyal, P. et al. (2026). [WhatIf-Bench: Benchmarking Intervention-Aware Time Series Forecasting](https://arxiv.org/abs/2610.26582). arXiv:2610.26582.
 [^malacek2026temphp]: Malacek, S., Wogrin, S., Werner, Y. (2026). [Temperature-aware heat pump modeling for large-scale energy system optimization](https://doi.org/10.1109/EEM68581.2026.11589688). *2026 22nd International Conference on the European Energy Market (EEM)*, 1–6. arXiv:2606.10883.
 [^ellemund2026biddingflex]: Ellemund, G., Hübner, T., Lété, Q., Bracco, S., Fresia, M., Hug, G. (2026). [Bidding aggregated flexibility in European electricity auctions](https://doi.org/10.1109/TEMPR.2026.3714683). *IEEE Transactions on Energy Markets, Policy and Regulation*, 4(3), 461–471. arXiv:2512.13557.
-[^hein2026pricepeaks]: Hein, T., Wagner, L. P., Bernhard, A., Ocker, F. (2026). [Price-optimized EV and heat-pump scheduling can exceed uncoordinated feeder peaks](https://arxiv.org/abs/2610.05916). arXiv:2610.05916.
+[^hein2026pricepeaks]: Hein, T., Wagner, L. P., Bernhard, A., Ocker, F. (2026). [Price-optimized EV and heat-pump scheduling can exceed uncoordinated feeder peaks](https://arxiv.org/abs/2610.05916). Accepted at 2026 IEEE IES ONCON. arXiv:2610.05916.
 [^lin2025airmixing]: Lin, A. J., de Chalendar, J. A., Mathieu, J. L. (2025). [Incomplete air mixing reduces the efficiency of commercial buildings behaving as virtual batteries](https://arxiv.org/abs/2510.02933). arXiv:2510.02933.
 [^qi2026vbnet]: Qi, Y., Guo, Y., Xu, Y. (2026). [VB-NET: A physics-constrained gray-box deep learning framework for modeling air conditioning systems as virtual batteries](https://arxiv.org/abs/2603.07601). arXiv:2603.07601.
-[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). arXiv:2610.06447.
+[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). Accepted at the TS-LIMITS Workshop at NeurIPS 2026. arXiv:2610.06447.
 
 ---
 [← Previous: 3.6 Social Dimensions](3-6-social-dimensions.html) · [Back to Chapter 3](index.html) · [Next: Chapter 4 — Directions for FMs in UES →](../chapter-4-directions/index.html)

@@ -3,7 +3,7 @@ title: Appendix C — Version History
 parent: Appendices
 nav_order: 3
 status: reviewed
-last_reviewed: 2026-11-30
+last_reviewed: 2026-12-06
 ---
 
 # Appendix C — Version History
@@ -21,6 +21,21 @@ These notes are revised continuously, so there are two ways to trace what change
 "Last reviewed" on each page is a separate signal. It is set by hand when someone has checked the page's content, so it can be older than the page's most recent edit.
 
 ---
+
+## 3.7 — 6 December 2026
+
+44 section pages, 367 references, 55 models in the model index, 202 institutions in the research-institutes index.
+
+**New**
+- [§4.1](../chapter-4-directions/4-1-off-the-shelf-fms.html#single-building-electricity-benchmark-where-spatial-aggregation-ends) Single-building electricity benchmark from the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/module1.html) (365 days across three Konstanz OPSD buildings): normalised error jumps 3× on an industrial plant (`11.4–12.0%`) and 9–11× on single dwellings (`35.5–41.6%`) relative to Swiss national load (`3.8–4.2%`), median FMs trail persistence on dwelling peaks, and weather helps only where electric heating or PV is present
+- [§4.9](../chapter-4-directions/4-9-ecosystem.html#a-worked-example-error-along-a-chain) Multi-carrier district energy-hub dispatch chain (50 dwellings, 365 days, rolling two-stage HiGHS LP): `LightGBM` achieves lower annual operating cost than `Chronos-2 + weather` (`50,973` vs `53,931 EUR/yr`, Oracle `32,706 EUR/yr`) despite slightly higher real-time imbalance because better PV timing shifts less heat onto backup gas; heat-only forecast errors add `3,158 EUR/yr` via heat-pump spillover, and battery plus thermal storage absorbs `24.4–33.3%` of forecast-error regret
+- [§6.1 G12](../chapter-6-outlook/6-1-open-gaps.html#g12) New open gap on coupled ecosystem interfaces and cross-carrier error propagation, linked from §4.9
+- [§1.4](../chapter-1-background/1-4-why-now-and-how-to-use.html#reading-paths-by-role) Role-based reading paths (UES practitioner, ML researcher, topic/gap hunter, utility/policy analyst); [Appendix B](b-checklist.html) adds four project-gate checks (14–17) covering modality-shuffle tests, downstream dispatch cost, meter-data privacy audits and weight/corpus licences
+
+**Revised**
+- Companion playground benchmarks integrated across Modules 1–4: 2026 German solar PV post-release hold-out with archived weather forecasts ([§4.1](../chapter-4-directions/4-1-off-the-shelf-fms.html)); Chicago Energy Benchmarking tabular EUI splits across `TabPFN v2`, `TabICLv2` and GBDTs ([§2.4.4](../chapter-2-fm-foundations/2-4-4-tabular-fms.html), [§4.2](../chapter-4-directions/4-2-fms-for-building-stocks.html)); 20 cm rooftop PV Earth-observation probes vs local VLMs and Chicago aerial–tabular fusion ([§2.7](../chapter-2-fm-foundations/2-7-multimodal-models.html), [§2.7.1](../chapter-2-fm-foundations/2-7-1-fusion-strategies.html)); and `GENCO Base` IEEE 30/118-bus contingency verification including slack-bus residual concentration and forward-only vs end-to-end speedup ([§2.4.2](../chapter-2-fm-foundations/2-4-2-power-grid-fms.html), [§4.7.2](../chapter-4-directions/4-7-2-methods-tier2.html))
+- Citation and status refresh (6 December 2026): [Timestral](d-model-index.html#timestral) upgraded to technical report `arXiv:2610.37585` (§2.4.1, §4.1, Appendix D); [TiRex-2](d-model-index.html#tirex-2) updated to NeurIPS 2026 oral; `hein2026pricepeaks` (2026 IEEE IES ONCON) and `amria2026tsfmmpc` (NeurIPS 2026 TS-LIMITS Workshop) updated; dated arXiv searches in §2.7, §4.2 and §4.4 re-checked (0 new matching models); Swiss national Datahub status updated to its 2025–2027 transition phase (§4.8.1)
+- Page status: §4.2 and §4.4 promoted from draft to reviewed (41 of 44 section pages reviewed; §4.1, §4.3 and §4.9 remain draft)
 
 ## 3.6 — 30 November 2026
 

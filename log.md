@@ -1273,3 +1273,11 @@ Verified: footnote integrity on every page, all keys in the bib, no duplicates, 
 - **Closed §4.9 → §6.1 loop & promoted Chapter 4 pages (`chapter-6-outlook/6-1-open-gaps.md`, `chapter-4-directions/4-9-ecosystem.md`, `4-2-fms-for-building-stocks.md`, `4-4-generative-design.md`, `2-7-multimodal-models.md`):** Logged **G12** (coupled ecosystem interfaces and error propagation) in §6.1, linking back from §4.9; promoted complete survey pages §4.2 and §4.4 from `draft` to `reviewed`; refreshed the 20 October 2026 dated arXiv searches in §2.7, §4.2 and §4.4 on 6 December 2026 (0 new matching papers).
 - **Dec 2026 external verification (`references/fm-for-ues.bib`, `_data/models.yml`, `2-4-1`, `4-1`, `3-7`, `4-6`, `4-8`):** Upgraded `mistral2026timestral` from blog-only to technical report `arXiv:2610.37585` (27 October 2026, Petralia et al. / Mistral AI, Decoupled Horizon Forecasting); recorded NeurIPS 2026 oral acceptance for `podest2026tirex2`, IEEE IES ONCON 2026 for `hein2026pricepeaks`, and NeurIPS 2026 TS-LIMITS Workshop for `amria2026tsfmmpc`; confirmed TimesFM 3.0 still has no paper and EDPB Guidelines 02/2026 still await final adoption; updated §4.8.1 on Switzerland's national Datahub (2025–2027 transition phase toward 2027 operation).
 - **CI hygiene (`.github/lychee.toml`):** Excluded self-repo `https://github.com/BartonChenTW/FM4UES/blob/main/` URLs (which `site-check.yml` / local repo already cover, stopping intermittent GitHub `503` failures on runners). Updated `TODO.md` and set `last_reviewed: 2026-12-06` on all modified pages.
+
+## 2026-12-06 (Release v3.7)
+
+**Why.** Barton asked for the local git tidy-up and Version 3.7 release PR after PR #77 merged (`e860b73`).
+
+**Changes.** Added the 3.7 entry to `appendices/c-version-history.md` covering PR #76 (2026-12-05) and PR #77 (2026-12-06), updated `notes_version` and `notes_version_date` in `_config.yml`, updated `README.md` (Version 3.7 / twelve open gaps G1–G12), and set `last_reviewed: 2026-12-06` on Appendix C. Counts: 44 section pages, 367 references, 55 models in `_data/models.yml`, 202 institutions in `_data/institutes.yml`.
+
+**Still to do after merge:** tag the merge commit on `main` and publish GitHub Release `v3.7` via `gh release create v3.7` (`CONTRIBUTING.md`).

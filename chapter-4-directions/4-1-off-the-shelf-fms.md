@@ -3,7 +3,7 @@ title: "4.1 Using Existing FMs Off the Shelf"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 1
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-06
 ---
 
 # 4.1 Using Existing Foundation Models Off the Shelf
@@ -102,10 +102,10 @@ The table is read from each model's paper or official documentation on 20 Octobe
 | [TabPFN-TS](../appendices/d-model-index.html#tabpfn-ts) | No: dropped | Yes, supplied for the horizon | Yes | No: currently dropped | No: split into separate single-series forecasts | Library documentation;[^priorlabs2026tabpfntsreadme] categorical from the Chronos-2 paper[^ansari2025chronos2] |
 | [TimesFM 2.5](../appendices/d-model-index.html#timesfm-2-5) | No: covariates must cover the context and the horizon | Yes, through an added regression model (XReg) | Yes | Yes | No | Repository documentation[^google2026timesfm3] |
 | [TimesFM 3.0](../appendices/d-model-index.html#timesfm-3-0) (August 2026) | Yes | Yes | Not stated | Not stated | Yes | Repository documentation only; no paper (non-commercial weight licence)[^google2026timesfm3] |
-| [Timestral](../appendices/d-model-index.html#timestral) (October 2026) | Yes | Yes | Yes | Not stated | Yes | Model card and blog post only; no paper[^mistral2026timestral] |
+| [Timestral](../appendices/d-model-index.html#timestral) (October 2026) | Yes | Yes | Yes | Not stated | Yes | Technical report[^mistral2026timestral] |
 | [Moirai 2.0](../appendices/d-model-index.html#moirai-2-0) | No | No | No | No | No | Paper: support for covariates and several target series was dropped from version 2.0[^liu2025moirai2] |
 | [TiRex](../appendices/d-model-index.html#tirex) | No | No | No | No | No | Chronos-2 paper's comparison table[^ansari2025chronos2] |
-| [TiRex-2](../appendices/d-model-index.html#tirex-2) (July 2026) | Yes | Yes | Not stated | Not stated | Yes | Preprint[^podest2026tirex2] |
+| [TiRex-2](../appendices/d-model-index.html#tirex-2) (July 2026) | Yes | Yes | Not stated | Not stated | Yes | NeurIPS 2026 oral[^podest2026tirex2] |
 | [Toto 2.0](../appendices/d-model-index.html#toto-2-0) | No | No | No | No | Yes | Repository: covariate support planned, not yet available[^datadog2026totoreadme] |
 | [Toto](../appendices/d-model-index.html#toto) (1.0) | Yes | Yes, since February 2026 | Not stated | Not stated | Yes | Repository[^datadog2026totoreadme] and Chronos-2 paper[^ansari2025chronos2] |
 
@@ -128,13 +128,13 @@ Accepting a covariate is not the same as using it well. On synthetic series with
 [^spoek2026tabpfndh]: Spoek, B., Ben Hicham, K. K., Derzsi, K. et al. (2026). [Systematic evaluation of TabPFN-TS and Chronos-2 for zero-shot heat load forecasting in district heating networks](https://doi.org/10.1016/j.egyai.2026.100942). *Energy and AI*, 26, 100942. arXiv:2608.20024.
 [^ansari2025chronos2]: Ansari, A. F., Shchur, O., Küken, J. et al. (2025). [Chronos-2: From univariate to universal forecasting](https://arxiv.org/abs/2510.15821). arXiv:2510.15821.
 [^priorlabs2026tabpfntsreadme]: Prior Labs (2026). [tabpfn-time-series: GitHub repository README, covariate model table](https://github.com/PriorLabs/tabpfn-time-series). *GitHub*. Read 20 October 2026.
-[^google2026timesfm3]: Google Research (2026). [TimesFM: GitHub repository README (TimesFM 2.5 covariates via XReg; TimesFM 3.0 release)](https://github.com/google-research/timesfm). *GitHub*. Read 22 November 2026. TimesFM 3.0 has no paper; released August 2026 under a non-commercial weight licence (commercial use via Google Cloud / BigQuery ML).
+[^google2026timesfm3]: Google Research (2026). [TimesFM: GitHub repository README (TimesFM 2.5 covariates via XReg; TimesFM 3.0 release)](https://github.com/google-research/timesfm). *GitHub*. Read 6 December 2026. TimesFM 3.0 still has no paper; released August 2026 under a non-commercial weight licence (commercial use via Google Cloud / BigQuery ML).
 [^liu2025moirai2]: Liu, C., Aksu, T., Liu, J. et al. (2025). [Moirai 2.0: When less is more for time series forecasting](https://arxiv.org/abs/2511.11698). arXiv:2511.11698.
-[^podest2026tirex2]: Podest, P., Pichler, M., Bürger, E. et al. (2026). [TiRex-2: Generalizing TiRex to multivariate data and streaming](https://arxiv.org/abs/2607.01204). arXiv:2607.01204.
+[^podest2026tirex2]: Podest, P., Pichler, M., Bürger, E. et al. (2026). [TiRex-2: Generalizing TiRex to multivariate data and streaming](https://arxiv.org/abs/2607.01204). Accepted as a NeurIPS 2026 oral. arXiv:2607.01204.
 [^datadog2026totoreadme]: Datadog (2026). [Toto: GitHub repository README](https://github.com/DataDog/toto). *GitHub*. Read 20 October 2026.
 [^berthelier2026covariate]: Berthelier, G., Baranova, M., Pantea, A.-T. et al. (2026). [Investigating simple target-covariate relationships for Chronos-2 and TabPFN-TS](https://arxiv.org/abs/2605.12200). arXiv:2605.12200.
 [^cheong2026exogenous]: Cheong, W. S., Jiang, L. L., Ling, J. N. S. (2026). [Assessing electricity demand forecasting with exogenous data in time series foundation models](https://arxiv.org/abs/2602.05390). AI4TS Workshop at AAAI 2026. arXiv:2602.05390.
-[^mistral2026timestral]: Mistral AI (2026). [Introducing Timestral](https://mistral.ai/news/timestral/). Blog post, 15 October 2026; [model card](https://huggingface.co/mistralai/Timestral-209M) and [code](https://github.com/mistralai/timestral). Technical report not yet released.
+[^mistral2026timestral]: Petralia, A., Gavaudan, A., Joosen, A. et al. / Mistral AI (2026). [Timestral](https://arxiv.org/abs/2610.37585). Technical report (27 October 2026), arXiv:2610.37585; [blog post](https://mistral.ai/news/timestral/), [model card](https://huggingface.co/mistralai/Timestral-209M) and [code](https://github.com/mistralai/timestral).
 [^hyndman2026fpppy]: Hyndman, R. J., Athanasopoulos, G., Garza, A. et al. (2026). [Foundation forecasting models](https://otexts.com/fpppy/15-foundation-models.html). Chapter 15 in *Forecasting: Principles and Practice, the Pythonic Way*. OTexts.
 
 ---

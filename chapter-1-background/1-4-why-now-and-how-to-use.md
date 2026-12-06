@@ -3,7 +3,7 @@ title: "1.4 Why Now, and How to Use These Notes"
 parent: "Chapter 1 — Background"
 nav_order: 4
 status: reviewed
-last_reviewed: 2026-09-11
+last_reviewed: 2026-12-06
 redirect_from:
   - /chapter-1-background/1-5-why-ues-why-now.html
   - /chapter-1-background/1-6-scope-and-how-to-use.html
@@ -66,6 +66,15 @@ The notes are written for someone who knows urban energy systems well and machin
 4. **Work through one case study in depth** — a specific, concrete proposal for a foundation model for multi-carrier [energy hubs](../appendices/a-glossary.html#energy-hub): representation, roadmap, module decomposition, and risks. [Chapter 5](../chapter-5-case-study/index.html).
 
 **If you read only one page**, read [Choosing a Basic Element](../chapter-2-fm-foundations/2-3-choosing-a-basic-element.html) (§2.3) — it gives the criterion for deciding whether a foundation model is viable in a sub-domain at all, before any question of architecture or compute.
+
+### Reading paths by role
+
+| Reader | Where to start | Why |
+| :--- | :--- | :--- |
+| **UES practitioner / modeller** | [§1.2](1-2-fms-in-one-page.html) → [§2.3](../chapter-2-fm-foundations/2-3-choosing-a-basic-element.html) → [§4.1](../chapter-4-directions/4-1-off-the-shelf-fms.html) → [§4.9](../chapter-4-directions/4-9-ecosystem.html) → [Appendix B](../appendices/b-checklist.html) | Separates what works off the shelf today from open problems, with hands-on benchmarks in the companion [FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/) |
+| **ML researcher entering urban energy** | [§1.1](1-1-what-is-ues.html) → [Chapter 3](../chapter-3-sim-opt/index.html) ([§3.1](../chapter-3-sim-opt/3-1-taxonomy-of-tasks.html)–[§3.4](../chapter-3-sim-opt/3-4-tools-and-standards.html)) → [§2.3](../chapter-2-fm-foundations/2-3-choosing-a-basic-element.html) → [§2.8](../chapter-2-fm-foundations/2-8-ues-fm-evaluation-criteria.html) → [§6.1](../chapter-6-outlook/6-1-open-gaps.html) | Shows which objects carry hard constraints and why generic time-series metrics miss them |
+| **Researcher or PhD picking a topic** | [§2.3](../chapter-2-fm-foundations/2-3-choosing-a-basic-element.html) → [§4.5](../chapter-4-directions/4-5-screening-fields.html)–[§4.6](../chapter-4-directions/4-6-reading-the-screen.html) → [Chapter 5](../chapter-5-case-study/index.html) → [§6.1](../chapter-6-outlook/6-1-open-gaps.html) | Ranks candidate directions and twelve scoped gaps (G1–G12) by tractability |
+| **Utility, city or policy analyst** | [§1.4](1-4-why-now-and-how-to-use.html) → [§3.5](../chapter-3-sim-opt/3-5-retrofit-and-whole-life-carbon.html)–[§3.7](../chapter-3-sim-opt/3-7-flexible-loads.html) → [§4.8.1](../chapter-4-directions/4-8-building-it.html#data-that-cannot-leave-its-owner) → [§4.9](../chapter-4-directions/4-9-ecosystem.html) | Focuses on retrofit, flexible loads, meter-data law, and how specialist FMs interact |
 
 The **[proposed development path](../chapter-4-directions/4-7-methods-landing.html)** (§4.7) is the notes' own proposal, set apart from the surrounding survey: three tiers of increasing difficulty (single-hub dispatch → multi-hub multi-carrier dispatch → design and sizing optimisation), each with a concrete build path.
 

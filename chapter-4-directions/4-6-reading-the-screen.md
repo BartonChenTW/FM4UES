@@ -3,7 +3,7 @@ title: "4.6 Reading the Screen: Where to Aim"
 parent: "Chapter 4 — Directions for FMs in UES"
 nav_order: 6
 status: reviewed
-last_reviewed: 2026-11-19
+last_reviewed: 2026-12-06
 redirect_from:
   - /chapter-4-directions/4-7-reading-the-screen.html
   - /chapter-4-directions/4-8-candidate-subfields.html
@@ -76,7 +76,7 @@ This page explains each row of the screen in [§4.5](4-5-screening-fields.html#s
 [^energybench]: AI-IoT Lab, IISc Bangalore. [EnergyBench](https://huggingface.co/datasets/ai-iot/EnergyBench). Hugging Face dataset, CC-BY-SA-4.0.
 [^orehounig2022cesarp]: Orehounig, K., Fierz, L., Allan, J. et al. (2022). [CESAR-P: A dynamic urban building energy simulation tool](https://doi.org/10.21105/joss.04261). *Journal of Open Source Software*, 7(78), 4261.
 [^hamann2024foundation]: Hamann, H. F., Gjorgiev, B., Brunschwiler, T. et al. (2024). [Foundation models for the electric power grid](https://doi.org/10.1016/j.joule.2024.11.002). *Joule*, 8(12), 3245–3258.
-[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). arXiv:2610.06447.
+[^amria2026tsfmmpc]: Amria, M., Hoffmann, J., Bordne, P. et al. (2026). [Time-series foundation models for predictive control: The role of excitation](https://arxiv.org/abs/2610.06447). Accepted at the TS-LIMITS Workshop at NeurIPS 2026. arXiv:2610.06447.
 
 ---
 [← Previous: 4.5 Screening Sub-Fields and Tasks](4-5-screening-fields.html) · [Back to Chapter 4](index.html) · [Next: 4.7 A Proposed Development Path →](4-7-methods-landing.html)

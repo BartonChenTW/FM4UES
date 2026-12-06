@@ -3,7 +3,7 @@ title: "4.9 A Future Ecosystem of UES FMs"
 parent: Chapter 4 — Directions for FMs in UES
 nav_order: 9
 status: draft
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-06
 redirect_from:
   - /chapter-4-directions/4-11-ecosystem.html
 ---
@@ -150,14 +150,13 @@ Three ecosystem lessons follow directly from the coupled dispatch run:
 
 - **An interface schema.** [§3.4](../chapter-3-sim-opt/3-4-tools-and-standards.html#schemas-and-standards) finds ESDL and CIM not ML-ready for describing a system. An ecosystem also needs a schema for what passes *between models*: quantities, units, time resolution, and uncertainty.
 - **Uncertainty that survives the interface.** Criterion 6 of [§2.8](../chapter-2-fm-foundations/2-8-ues-fm-evaluation-criteria.html) applied to a chain: pass distributions or ensembles, not point forecasts, or the downstream model is confidently wrong.
-- **Evaluation of the chain, not the component.** Criterion 7 of §2.8 warns that a faster model whose errors change the decision is not a better model. In an ecosystem the question becomes whether *stacked* errors change the decision — a benchmark ([G4](../chapter-6-outlook/6-1-open-gaps.html#g4)) has to score coupled outputs, not each model alone.
+- **Evaluation of the chain, not the component.** Criterion 7 of §2.8 warns that a faster model whose errors change the decision is not a better model. In an ecosystem the question becomes whether *stacked* errors change the decision — a benchmark ([G4](../chapter-6-outlook/6-1-open-gaps.html#g4)) has to score coupled outputs, not each model alone (logged alongside schema needs as [gap G12](../chapter-6-outlook/6-1-open-gaps.html#g12)).
 - **A constraint authority.** The pattern recurs across these notes: learned components propose, a constraint-aware component decides ([§4.7.3](4-7-3-methods-tier3.html)'s retrofit corollary; the validate-and-project gate in [§4.3](4-3-llm-agents-for-simulation.html)). In an ecosystem, someone has to own each constraint.
 - **Shared data engines.** The grid side has a data-generation library for pretraining ([§2.4.2](../chapter-2-fm-foundations/2-4-2-power-grid-fms.html)); the multi-carrier side needs its equivalent ([Phase 0](../chapter-5-case-study/5-1-roadmap.html#phase-0-year-01--representation-and-the-data-engine)) before any of its components exist.
 
 ## What would still need to be added here
 
 - Extending the companion playground's multi-carrier dispatch LP above from a ×50 scaled single household to a diverse multi-building stock with distribution-network power/heat constraints, and testing decision-focused fine-tuning[^beichter2025decisionfocused] or quantile/stochastic Stage-1 scheduling across all three streams.
-- Whether the interface problem should be logged as an open gap of its own in [Chapter 6](../chapter-6-outlook/6-1-open-gaps.html).
 
 [^alfalouji2023cosimulation]: Alfalouji, Q., Schranz, T., Falay, B. et al. (2023). [Co-simulation for buildings and smart energy systems — A taxonomic review](https://doi.org/10.1016/j.simpat.2023.102770). *Simulation Modelling Practice and Theory*, 126, 102770.
 [^bodnar2025aurora]: Bodnar, C., Bruinsma, W. P., Lucic, A. et al. (2025). [A foundation model for the Earth system](https://doi.org/10.1038/s41586-025-09005-y). *Nature*, 641, 1180–1187.

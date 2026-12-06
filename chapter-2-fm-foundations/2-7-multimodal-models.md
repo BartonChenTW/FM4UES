@@ -4,7 +4,7 @@ parent: Chapter 2 — Foundation Knowledge of FMs
 has_children: true
 nav_order: 7
 status: reviewed
-last_reviewed: 2026-12-01
+last_reviewed: 2026-12-06
 ---
 
 # 2.7 Multimodal Models: Combining Time Series with Other Kinds of Data
@@ -123,7 +123,7 @@ These notes read three points from this literature:
 - **Misalignment.** Context from the wrong time does worse than no context at all.[^chen2026musebench] [^yi2026traceepf]
 
 {: .note }
-**Dated search** (arXiv, 20 October 2026). Abstracts with "multimodal" and "foundation model" and any of electricity, power system, power grid, energy system, building energy or load forecasting: 4 results, of which one is a forecasting model (Baguan-solar). "Multimodal" with district heating, heat demand, [energy hub](../appendices/a-glossary.html#energy-hub), multi-energy or integrated energy system: 10 results, none a multimodal foundation model. **No multimodal foundation model for buildings, districts, grids or multi-carrier energy hubs has been published.**
+**Dated search** (arXiv, 20 October 2026). Abstracts with "multimodal" and "foundation model" and any of electricity, power system, power grid, energy system, building energy or load forecasting: 4 results, of which one is a forecasting model (Baguan-solar). "Multimodal" with district heating, heat demand, [energy hub](../appendices/a-glossary.html#energy-hub), multi-energy or integrated energy system: 10 results, none a multimodal foundation model. A follow-up arXiv check on 6 December 2026 returned 0 additional matching papers. **No multimodal foundation model for buildings, districts, grids or multi-carrier energy hubs has been published.**
 
 ## Where these notes use it
 

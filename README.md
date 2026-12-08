@@ -4,6 +4,8 @@
 
 **🧪 Hands-on playground: https://bartonchentw.github.io/FM4UES-playground/** — companion runnable notebooks trying pretrained time-series, tabular, and multimodal foundation models on real energy data.
 
+**💬 Chat with the notes: https://huggingface.co/spaces/bartonchen/FM4UES_chatbot** — the FM4UES chatbot on Hugging Face.
+
 Working notes on what gets simulated in urban energy systems, what could plausibly be
 learned by a foundation model, and how to build it. Written for someone who knows urban
 energy systems well and machine learning less well.
@@ -29,24 +31,35 @@ that doesn't, please flag it via issue.
 
 ## Use these notes with your own AI
 
+The quickest way is the [FM4UES chatbot](https://huggingface.co/spaces/bartonchen/FM4UES_chatbot)
+on Hugging Face: nothing to set up.
+
+To use your own AI assistant, copy this prompt into it and replace the "…"
+with your question:
+
+```text
+You are helping me understand the FM4UES notes (Foundation Models for
+Urban Energy Systems). First read the index of the notes at
+
+https://bartonchentw.github.io/FM4UES/ai-index.html
+
+Then open only the pages relevant to my question. Answer only from those
+pages and cite their links. If the notes don't cover something, say so.
+My question: …
+```
+
 The published notes are also available in machine-readable form, regenerated
 automatically whenever a page changes:
 
 | File | What it is | Use it for |
 | :--- | :--- | :--- |
-| [`llms.txt`](https://bartonchentw.github.io/FM4UES/llms.txt) | An index of every page, with a one-line summary and link for each ([llms.txt convention](https://llmstxt.org/)) | Giving an AI that can open links a map of the notes |
+| [`ai-index.html`](https://bartonchentw.github.io/FM4UES/ai-index.html) | An index of every page, with a one-line summary and link for each | The prompt above: works with any AI that can open web pages |
+| [`llms.txt`](https://bartonchentw.github.io/FM4UES/llms.txt) | The same index as plain text ([llms.txt convention](https://llmstxt.org/)) | AI tools that look for `llms.txt` |
 | [`llms-full.txt`](https://bartonchentw.github.io/FM4UES/llms-full.txt) | Every page in reading order, as one clean Markdown file | Uploading to an AI that cannot open links |
 | [`fm4ues_chunks.jsonl`](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl) | One JSON record per section: `id`, `page`, `section`, `url`, `text` | Building your own search or retrieval (RAG) index |
 
-Copy this prompt into your AI assistant and replace the "…" with your question:
-
-```text
-You are helping me understand the FM4UES notes (Foundation Models for
-Urban Energy Systems). First read
-https://bartonchentw.github.io/FM4UES/llms.txt, then open only the pages
-relevant to my question. Answer only from those pages and cite their
-links. If the notes don't cover something, say so. My question: …
-```
+Some assistants' browsing tools open web pages but fail on plain-text files,
+which is why the prompt uses `ai-index.html` rather than `llms.txt`.
 
 If your AI can't open links, upload
 [`llms-full.txt`](https://bartonchentw.github.io/FM4UES/llms-full.txt) instead
@@ -74,7 +87,7 @@ One page per section, nested by chapter using just-the-docs' `parent:` /
 | `chapter-6-outlook/` | §6.1–6.2 — twelve open gaps (G1–G12), how to contribute |
 | `appendices/` | Glossary (A), pre-project checklist (B), version history (C), model index (D, generated from `_data/models.yml`), research institutes (E, generated from `_data/institutes.yml`) |
 | `references/` | `fm-for-ues.bib` (Zotero import) and its README |
-| `llms.txt`, `llms-full.txt`, `data/` | Machine-readable copies of the notes for AI tools (generated; see above) |
+| `ai-index.md`, `llms.txt`, `llms-full.txt`, `data/` | Machine-readable copies of the notes for AI tools (generated; see above) |
 
 ## Status
 

@@ -58,10 +58,10 @@ jobs:
       # change to _config.yml's exclude list (or anything else) drops one.
       - name: Check AI-readable files are published
         run: |
-          for f in llms.txt llms-full.txt data/fm4ues_chunks.jsonl; do
+          for f in ai-index.html llms.txt llms-full.txt data/fm4ues_chunks.jsonl; do
             test -s "_site/FM4UES/$f" || { echo "::error::$f is missing from the built site"; exit 1; }
           done
-          echo "llms.txt, llms-full.txt and data/fm4ues_chunks.jsonl are published."
+          echo "ai-index.html, llms.txt, llms-full.txt and data/fm4ues_chunks.jsonl are published."
 
       # --offline: local files only. External links stay the job of
       #   link-check.yml, so a flaky publisher can't fail this check.

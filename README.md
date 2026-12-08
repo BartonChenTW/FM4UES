@@ -27,6 +27,36 @@ that doesn't, please flag it via issue.
 **Read them as Markdown instead:** every page is a plain `.md` file in this repo, starting at
 [`index.md`](index.md).
 
+## Use these notes with your own AI
+
+The published notes are also available in machine-readable form, regenerated
+automatically whenever a page changes:
+
+| File | What it is | Use it for |
+| :--- | :--- | :--- |
+| [`llms.txt`](https://bartonchentw.github.io/FM4UES/llms.txt) | An index of every page, with a one-line summary and link for each ([llms.txt convention](https://llmstxt.org/)) | Giving an AI that can open links a map of the notes |
+| [`llms-full.txt`](https://bartonchentw.github.io/FM4UES/llms-full.txt) | Every page in reading order, as one clean Markdown file | Uploading to an AI that cannot open links |
+| [`fm4ues_chunks.jsonl`](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl) | One JSON record per section: `id`, `page`, `section`, `url`, `text` | Building your own search or retrieval (RAG) index |
+
+Copy this prompt into your AI assistant and replace the "…" with your question:
+
+```text
+You are helping me understand the FM4UES notes (Foundation Models for
+Urban Energy Systems). First read
+https://bartonchentw.github.io/FM4UES/llms.txt, then open only the pages
+relevant to my question. Answer only from those pages and cite their
+links. If the notes don't cover something, say so. My question: …
+```
+
+If your AI can't open links, upload
+[`llms-full.txt`](https://bartonchentw.github.io/FM4UES/llms-full.txt) instead
+and keep the rest of the prompt.
+
+The data files are covered by this repository's [LICENSE](LICENSE) (CC BY 4.0),
+the same as the notes: reuse them freely, with attribution. They are generated
+by [`scripts/build_ai_files.py`](scripts/build_ai_files.py); don't edit them by
+hand.
+
 ## Structure
 
 One page per section, nested by chapter using just-the-docs' `parent:` /
@@ -44,6 +74,7 @@ One page per section, nested by chapter using just-the-docs' `parent:` /
 | `chapter-6-outlook/` | §6.1–6.2 — twelve open gaps (G1–G12), how to contribute |
 | `appendices/` | Glossary (A), pre-project checklist (B), version history (C), model index (D, generated from `_data/models.yml`), research institutes (E, generated from `_data/institutes.yml`) |
 | `references/` | `fm-for-ues.bib` (Zotero import) and its README |
+| `llms.txt`, `llms-full.txt`, `data/` | Machine-readable copies of the notes for AI tools (generated; see above) |
 
 ## Status
 

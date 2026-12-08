@@ -172,6 +172,15 @@ exclude = [
   # excluding. Do not treat this as a licence to skip other github.io links.
   '^https://bartonchentw\.github\.io/FM4UES/?$',
   '^https://bartonchentw\.github\.io/FM4UES-playground/',
+  # The machine-readable copies of the notes (scripts/build_ai_files.py),
+  # linked from README.md and index.md by their published URLs. A PR that
+  # adds or moves one links to a URL that only exists after merge and
+  # deploy, so checking it here would always fail that PR. What they point
+  # at is checked instead by site-check.yml, which fails if the built site
+  # stops publishing llms.txt, llms-full.txt or data/fm4ues_chunks.jsonl,
+  # and by build-ai-files.yml, which keeps them current.
+  '^https://bartonchentw\.github\.io/FM4UES/(llms(-full)?\.txt|data/)',
+  '^https://raw\.githubusercontent\.com/BartonChenTW/FM4UES/main/data/',
   # Self-repo GitHub blob URLs (CONTRIBUTING.md, references/fm-for-ues.bib,
   # log.md in index.md and references/README.md). GitHub intermittently
   # returns 503 Service Unavailable to its own Actions runners on these

@@ -1,0 +1,93 @@
+# Foundation Models for Urban Energy Systems
+
+> Working notes on what gets simulated in urban energy systems, what could plausibly be learned by a foundation model, and how to build it. Written for readers who know urban energy systems well and machine learning less well, or the reverse. Every claim cites a checkable source, but the notes are not peer-reviewed. Version 3.7 (6 December 2026).
+
+Each link below is one page of the published notes, in reading order. Open only the pages a question needs, and cite their URLs. The same text is available as one file ([llms-full.txt](https://bartonchentw.github.io/FM4UES/llms-full.txt)) and as section-level chunks for retrieval ([fm4ues_chunks.jsonl](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl)). Licensed CC BY 4.0.
+
+## Home
+
+- [Home](https://bartonchentw.github.io/FM4UES/): What gets simulated in urban energy systems, what a foundation model could plausibly learn, and how one might build it.
+
+## Chapter 1 — Background
+
+- [Chapter 1 — Background](https://bartonchentw.github.io/FM4UES/chapter-1-background/): What the domain is, what FMs are, why the two should meet now
+- [1.1 What an Urban Energy System Contains](https://bartonchentw.github.io/FM4UES/chapter-1-background/1-1-what-is-ues.html): Scales, carriers, the energy hub abstraction
+- [1.2 FMs in One Page](https://bartonchentw.github.io/FM4UES/chapter-1-background/1-2-fms-in-one-page.html): What changed in AI since ~2018, in non-technical terms
+- [1.3 The FM Landscape and Where It Is Heading](https://bartonchentw.github.io/FM4UES/chapter-1-background/1-3-fm-landscape-by-domain.html): Where foundation models exist across language, vision, weather, time series and graphs, and where the field is moving: maturing time-series models, scaling laws, efficiency, synthetic pretraining
+- [1.4 Why Now, and How to Use These Notes](https://bartonchentw.github.io/FM4UES/chapter-1-background/1-4-why-now-and-how-to-use.html): The cost argument for bringing FMs to this domain; what the notes do and do not try to do
+
+## Chapter 2 — Foundation Knowledge of FMs
+
+- [Chapter 2 — Foundation Knowledge of FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/): What makes a model a foundation model, choosing a basic element, existing energy FMs, ML basics, multimodal models, evaluation criteria
+- [2.1 What Defines a Foundation Model](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-1-what-defines-an-fm.html): Three required properties, and the contrast with the surrogate models UES readers already know
+- [2.2 The Five Design Decisions](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-2-five-design-decisions.html): Unit of observation, tokenisation, architecture, objective, evaluation
+- [2.3 Choosing a Basic Element](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-3-choosing-a-basic-element.html): The core argument — a criterion for choosing a basic element, applied to buildings
+- [2.4 Existing FMs Relevant to Energy](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-existing-fms-relevant-to-energy.html): The model families below, and what does not exist yet: the gaps these notes are written into
+- [2.4.1 Time-Series FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-1-time-series-fms.html): A well-populated field with production-grade options. The current generation includes Chronos-2, Moirai 2.0, TimesFM 2.5, TiRex, TabPFN-TS, Lag-Llama, Time-MoE, Toto, MOMENT, Timer, Timestral and TTM.
+- [2.4.2 Power-Grid FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-2-power-grid-fms.html): The power-systems community has already made the move this document is about.
+- [2.4.3 Weather, Geospatial & Generation FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-3-clean-energy-forecasting-fms.html): Renewable generation forecasting is the second sub-domain, after the grid (§2.4.2), where domain-specific foundation models have moved past proposal into working systems.
+- [2.4.4 Tabular FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-4-tabular-fms.html): A distinct family, and a distinct answer to the representation question.
+- [2.4.5 Load & Smart-Meter Forecasting FMs](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-4-5-load-forecasting-fms.html): Demand forecasting is the other side of §2.4.3: predicting how much electricity, heat or gas a building, feeder or region will draw in the next hours to days (T3 in §3.1).
+- [2.5 Self-Supervision, Fine-Tuning, Scaling Laws](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-5-scaling-laws.html): ML basics for readers without an ML background
+- [2.6 Architectures: Transformers, GNNs, Neural Operators](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-6-architectures.html): ML basics, continued
+- [2.7 Multimodal Models](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-7-multimodal-models.html): Combining time series with building attributes, images, graphs and text; why it may matter most for UES
+- [2.7.1 Fusion Strategies](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-7-1-fusion-strategies.html): Once each modality has its own encoder, three choices remain: where in the network the encoders meet, by what mechanism, and what the model does when a modality arrives at another rate or not at all.
+- [2.8 Evaluation Criteria for UES Foundation Models](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-8-ues-fm-evaluation-criteria.html): Eight dimensions for judging a UES-FM proposal beyond the generic three-property test
+
+## Chapter 3 — Simulation and Optimisation in UES
+
+- [Chapter 3 — Simulation and Optimisation in UES](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/): Modelling tasks, building simulation data, the energy hub formalism, tools, retrofit and whole-life carbon, social dimensions, flexible loads
+- [3.1 Modelling Tasks](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-1-taxonomy-of-tasks.html): Twelve tasks, their mathematical structure, typical runtime
+- [3.2 Building Simulation: Loads, Datasets, Benchmarks](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-2-building-simulation-data.html): What's learnable, data shapes, benchmarks
+- [3.3 The Energy Hub: Formalism, Dispatch, Design](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-3-energy-hub-formalism.html): The hub formalism a hub FM must subsume or interoperate with; LP/MILP dispatch as an ML problem shape; bilevel design and sizing; where the computational cost actually is
+- [3.4 Tools and Data Standards](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-4-tools-and-standards.html): Simulation, UBEM, optimisation and co-simulation tool families; ESDL, CIM, and why neither is ML-ready
+- [3.5 Building Retrofit and Whole-Life Carbon](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-5-retrofit-and-whole-life-carbon.html): Retrofit as a measure-selection task, embodied carbon of materials, LCA data
+- [3.6 Social Dimensions](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-6-social-dimensions.html): Occupant behaviour and technology adoption as inputs; energy poverty and justice as outcomes; social data
+- [3.7 Flexible Loads: EV Charging, Data Centres and Heat Pumps](https://bartonchentw.github.io/FM4UES/chapter-3-sim-opt/3-7-flexible-loads.html): Shifting, moving and curtailing load across EV charging, data centres and building thermal mass; what is measured, forecast and controlled today; why flexibility itself is not yet learned
+
+## Chapter 4 — Directions for FMs in UES
+
+- [Chapter 4 — Directions for FMs in UES](https://bartonchentw.github.io/FM4UES/chapter-4-directions/): A neutral survey of directions, a screen of sub-fields, and the notes' proposed three-tier development path
+- [4.1 Using Existing FMs Off the Shelf](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-1-off-the-shelf-fms.html): Zero-shot load forecasting with Chronos/TimesFM — the most useful direction to practitioners today
+- [4.2 FMs for Whole Building Stocks](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-2-fms-for-building-stocks.html): Stock-level rather than single-building representation
+- [4.3 LLMs and Agents That Build or Run Simulation Models](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-3-llm-agents-for-simulation.html): Natural-language model setup; ties to gap G7
+- [4.4 Generative Design](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-4-generative-design.html): Generating candidate system designs rather than only evaluating them
+- [4.5 Screening Sub-Fields and Tasks](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-5-screening-fields.html): The FM-pattern fit test, applied to whole sub-fields and to the modelling tasks T1–T12
+- [4.6 Reading the Screen: Where to Aim](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-6-reading-the-screen.html): What the screen implies, row by row; candidate sub-fields for a new FM
+- [4.7 A Proposed Development Path](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-methods-landing.html): The notes' own proposal: three tiers from single-hub dispatch to design, toward a multi-carrier FM
+- [4.7.1 Tier 1 — Single Hub Dispatch](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-1-methods-tier1.html): Tier 1 of the notes' proposed development path toward a multi-carrier foundation model (§4.7): a proposal, not a survey of established practice.
+- [4.7.2 Tier 2 — Multi-Hub, Multi-Carrier](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-2-methods-tier2.html): Tier 2 of the notes' proposed development path toward a multi-carrier foundation model (§4.7): a proposal, not a survey of established practice.
+- [4.7.3 Tier 3 — Design & Sizing](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-3-methods-tier3.html): Tier 3 of the notes' proposed development path toward a multi-carrier foundation model (§4.7): a proposal, not a survey of established practice.
+- [4.8 Building It](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-8-building-it.html): Data generation, physics enforcement, evaluation protocol, realistic budgets
+- [4.9 A Future Ecosystem of UES FMs](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-9-ecosystem.html): Which models, on which basic elements, passing what to each other; three shapes the ecosystem could take
+
+## Chapter 5 — Case Study
+
+- [Chapter 5 — Case Study](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/): One concrete proposal: representation, token schema, modules, roadmap, risks
+- [5.1 A Roadmap for a Multi-Carrier Energy Hub FM](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/5-1-roadmap.html): Phases 0–5, from representation to multi-scale coupling
+- [5.2 The Representation Problem](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/5-2-representation-problem.html): Why representation is four decisions, and the causal chain from representation to capability
+- [5.3 A Concrete Representation and Token Schema](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/5-3-concrete-representation.html): Bipartite graph of carrier-bus and device tokens with a worked 50-building example; the full token schema, temporal hierarchy, masking tasks, invariances and minimum viable v0
+- [5.4 Data, Modules and Training Tasks](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/5-4-data-modules-and-tasks.html): Sampling design for the case study; encoders, pretraining tasks and benchmark suite; the physics-loss inventory
+- [5.5 Risks and Unsettled Design Questions](https://bartonchentw.github.io/FM4UES/chapter-5-case-study/5-5-risks.html): Five risks most likely to kill the programme; three unsettled questions
+
+## Chapter 6 — Outlook
+
+- [Chapter 6 — Outlook](https://bartonchentw.github.io/FM4UES/chapter-6-outlook/): Twelve open gaps; how to contribute
+- [6.1 Open Gaps](https://bartonchentw.github.io/FM4UES/chapter-6-outlook/6-1-open-gaps.html): Twelve gaps (G1–G12), ordered by how defensible they are as research contributions
+- [6.2 How to Contribute](https://bartonchentw.github.io/FM4UES/chapter-6-outlook/6-2-how-to-contribute.html): Ways to contribute, pointing to CONTRIBUTING.md
+
+## Appendices
+
+- [Appendices](https://bartonchentw.github.io/FM4UES/appendices/): Glossary, pre-project checklist, version history, model index, research institutes
+- [Appendix A — Glossary](https://bartonchentw.github.io/FM4UES/appendices/a-glossary.html): Plain-language definitions of every ML term used
+- [Appendix B — Pre-Project Checklist](https://bartonchentw.github.io/FM4UES/appendices/b-checklist.html): Thirteen questions to ask before starting a project
+- [Appendix C — Version History](https://bartonchentw.github.io/FM4UES/appendices/c-version-history.html): What changed in each version of the notes, and how to trace changes to a page
+- [Appendix D — Model Index](https://bartonchentw.github.io/FM4UES/appendices/d-model-index.html): Every named model in the notes: full name, developer, what it is, links to the model and paper
+- [Appendix E — Research Institutes](https://bartonchentw.github.io/FM4UES/appendices/e-research-institutes.html): The universities, research institutes and companies behind the foundation-model papers the notes cite
+
+## Optional
+
+- [Zotero / BibTeX References](https://bartonchentw.github.io/FM4UES/references/README.html): fm-for-ues.bib is the master bibliography for these notes, in BibTeX format.
+- [Full text](https://bartonchentw.github.io/FM4UES/llms-full.txt): every page above in one Markdown file
+- [Section chunks](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl): JSON Lines, one section per line (id, page, section, url, text)
+- [Source repository](https://github.com/BartonChenTW/FM4UES): Markdown sources, issues and pull requests

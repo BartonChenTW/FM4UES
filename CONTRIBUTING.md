@@ -68,12 +68,12 @@ from the file's "Edit" (pencil) button.
   root. Each links the first mention on every page and skips what is
   already linked; add `--dry` to see the changes first. A new glossary
   term also needs a line in the `TERMS` list of `link_glossary.py`.
-- `llms.txt`, `llms-full.txt` and `data/fm4ues_chunks.jsonl` are generated
-  copies of the pages for AI tools. Don't edit them by hand. On a pull request
+- `ai-index.md`, `llms.txt`, `llms-full.txt` and `data/fm4ues_chunks.jsonl`
+  are generated copies of the pages for AI tools. Don't edit them by hand. On a pull request
   from a branch of this repository, the "Build AI-readable files" workflow
   regenerates them and commits the result to your branch (pull before pushing
   again). From a fork it can't push, so run
-  `python3 scripts/build_ai_files.py` and commit the three files yourself.
+  `python3 scripts/build_ai_files.py` and commit the generated files yourself.
 - Cite claims. See the references workflow below.
 - British English spelling, matching the existing text (e.g. "optimisation",
   "modelling").

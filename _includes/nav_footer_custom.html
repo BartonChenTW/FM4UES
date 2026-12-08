@@ -110,9 +110,9 @@
   })();
 </script>
 {%- comment -%}
-  Links to the companion playground and the source repository, under the
-  dark-mode button. The URLs come from playground_url and gh_edit_repository
-  in _config.yml. Like the button, this renders twice (desktop sidebar and
+  Links to the companion playground, the chatbot and the source repository,
+  under the dark-mode button. The URLs come from playground_url, chatbot_url
+  and gh_edit_repository in _config.yml. Like the button, this renders twice (desktop sidebar and
   mobile footer), so neither carries an id.
 {%- endcomment -%}
 {%- if site.playground_url %}
@@ -122,6 +122,14 @@
     <polygon points="10 8 16 12 10 16 10 8"></polygon>
   </svg>
   <span>FM4UES Playground</span>
+</a>
+{%- endif %}
+{%- if site.chatbot_url %}
+<a class="fm-chatbot-link" href="{{ site.chatbot_url }}" style="display: flex; align-items: center; gap: 0.4em; margin-top: 0.5em; font-size: 0.8em;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+  <span>FM4UES Chatbot</span>
 </a>
 {%- endif %}
 <a class="fm-repo-link" href="{{ site.gh_edit_repository }}" style="display: flex; align-items: center; gap: 0.4em; margin-top: 0.5em; font-size: 0.8em;">

@@ -11,8 +11,8 @@ What gets simulated in urban energy systems, what a foundation model could plaus
 {: .fs-6 .fw-300 }
 
 [Start reading](chapter-1-background/index.html){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Try the playground](https://bartonchentw.github.io/FM4UES-playground/){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Ask your AI about the notes](#use-these-notes-with-your-own-ai){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Chat with the notes](https://huggingface.co/spaces/bartonchen/FM4UES_chatbot){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Try the playground](https://bartonchentw.github.io/FM4UES-playground/){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 [Version {{ site.notes_version }} — {{ site.notes_version_date }}](appendices/c-version-history.html){: .label .label-blue } Open working notes. Every claim cites a checkable source; nothing here is peer-reviewed.
 {: .fs-3 }
@@ -48,15 +48,15 @@ What gets simulated in urban energy systems, what a foundation model could plaus
   </div>
 
   <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🤖</span>
-    <a class="fm-card-title" href="#use-these-notes-with-your-own-ai">Ask your own AI</a>
-    <p>Copy a ready-made prompt: your assistant reads the notes' index, opens the relevant pages and cites them.</p>
+    <span class="fm-card-icon" aria-hidden="true">💬</span>
+    <a class="fm-card-title" href="https://huggingface.co/spaces/bartonchen/FM4UES_chatbot">Chat with the notes</a>
+    <p>Ask questions about the notes in the FM4UES chatbot on Hugging Face. Nothing to set up.</p>
   </div>
 
   <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🤝</span>
-    <a class="fm-card-title" href="chapter-6-outlook/6-2-how-to-contribute.html">Contribute</a>
-    <p>Corrections, references and new sections are welcome from anyone, through a pull request.</p>
+    <span class="fm-card-icon" aria-hidden="true">🤖</span>
+    <a class="fm-card-title" href="#use-these-notes-with-your-own-ai">Use your own AI</a>
+    <p>Copy a ready-made prompt: your assistant reads the notes' index, opens the relevant pages and cites them.</p>
   </div>
 
 </div>
@@ -88,28 +88,34 @@ flowchart LR
 
 ## Use these notes with your own AI
 
+**The quickest way:** ask the [FM4UES chatbot](https://huggingface.co/spaces/bartonchen/FM4UES_chatbot) on Hugging Face. Nothing to set up.
+
+**To use your own AI assistant,** copy this prompt into it and replace the "…" with your question:
+
+```text
+You are helping me understand the FM4UES notes (Foundation Models for
+Urban Energy Systems). First read the index of the notes at
+
+https://bartonchentw.github.io/FM4UES/ai-index.html
+
+Then open only the pages relevant to my question. Answer only from those
+pages and cite their links. If the notes don't cover something, say so.
+My question: …
+```
+
 The notes are also published in machine-readable form, regenerated automatically whenever a page changes:
 
 | File | What it is | Use it for |
 | :--- | :--- | :--- |
-| [llms.txt](llms.txt) | An index of every page, with a one-line summary and link for each | Giving an AI that can open links a map of the notes |
+| [ai-index.html](ai-index.html) | An index of every page, with a one-line summary and link for each | The prompt above: works with any AI that can open web pages |
+| [llms.txt](llms.txt) | The same index as plain text, following the [llms.txt convention](https://llmstxt.org/) | AI tools that look for `llms.txt` |
 | [llms-full.txt](llms-full.txt) | Every page in reading order, as one clean Markdown file | Uploading to an AI that cannot open links |
 | [fm4ues_chunks.jsonl](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl) | One JSON record per section: `id`, `page`, `section`, `url`, `text` | Building your own search or retrieval (RAG) index |
-
-Copy this prompt into your AI assistant and replace the "…" with your question:
-
-```text
-You are helping me understand the FM4UES notes (Foundation Models for
-Urban Energy Systems). First read
-https://bartonchentw.github.io/FM4UES/llms.txt, then open only the pages
-relevant to my question. Answer only from those pages and cite their
-links. If the notes don't cover something, say so. My question: …
-```
 
 {: .note }
 If your AI can't open links, upload [llms-full.txt](llms-full.txt) instead and keep the rest of the prompt. The data files are covered by the repository's [LICENSE](https://github.com/BartonChenTW/FM4UES/blob/main/LICENSE) (CC BY 4.0), the same as the notes: reuse them freely, with attribution.
 
 ---
 
-These notes come from a learning process: written while working out what foundation models could do for urban energy systems, and shared in case they help others doing the same. Initiated by [Barton Chen](https://github.com/BartonChenTW) from the [Urban Energy Systems Lab](https://www.empa.ch/web/s313) at [Empa](https://www.empa.ch/), and open for anyone to contribute. Most content was drafted and edited with AI assistance (Claude Opus 5 and Claude Sonnet 5, Anthropic) under Barton Chen's direction and review; see [`CONTRIBUTING.md`](https://github.com/BartonChenTW/FM4UES/blob/main/CONTRIBUTING.md) for how claims are sourced and checked.
+These notes come from a learning process: written while working out what foundation models could do for urban energy systems, and shared in case they help others doing the same. Initiated by [Barton Chen](https://github.com/BartonChenTW) from the [Urban Energy Systems Lab](https://www.empa.ch/web/s313) at [Empa](https://www.empa.ch/), and open for anyone to contribute: see [how to contribute](chapter-6-outlook/6-2-how-to-contribute.html). Most content was drafted and edited with AI assistance (Claude Opus 5 and Claude Sonnet 5, Anthropic) under Barton Chen's direction and review; see [`CONTRIBUTING.md`](https://github.com/BartonChenTW/FM4UES/blob/main/CONTRIBUTING.md) for how claims are sourced and checked.
 {: .fs-2 }

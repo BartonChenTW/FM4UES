@@ -1,7 +1,7 @@
 name: Build AI-readable files
 
-# Regenerates the machine-readable copies of the notes -- llms.txt,
-# llms-full.txt and data/fm4ues_chunks.jsonl -- with scripts/build_ai_files.py,
+# Regenerates the machine-readable copies of the notes -- ai-index.md,
+# llms.txt, llms-full.txt and data/fm4ues_chunks.jsonl -- with scripts/build_ai_files.py,
 # so they never fall behind the pages they are built from.
 #
 # main is protected (pull request required, required "lychee" check,
@@ -33,12 +33,14 @@ on:
   pull_request:
     branches: [main]
     paths-ignore:
+      - ai-index.md
       - llms.txt
       - llms-full.txt
       - "data/**"
   push:
     branches: [main]
     paths-ignore:
+      - ai-index.md
       - llms.txt
       - llms-full.txt
       - "data/**"
@@ -78,7 +80,7 @@ jobs:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           REPO: ${{ github.repository }}
         run: |
-          files="llms.txt llms-full.txt data"
+          files="ai-index.md llms.txt llms-full.txt data"
           if [ -z "$(git status --porcelain -- $files)" ]; then
             echo "AI-readable files are up to date."
             exit 0
@@ -89,14 +91,14 @@ jobs:
           if [ "$EVENT" = "pull_request" ] && [ "$HEAD_REPO" = "$REPO" ]; then can_push=true; fi
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$BRANCH" != "main" ]; then can_push=true; fi
           if [ "$can_push" != "true" ]; then
-            echo "::error::The AI-readable files are out of date. Run 'python3 scripts/build_ai_files.py' and commit llms.txt, llms-full.txt and data/."
+            echo "::error::The AI-readable files are out of date. Run 'python3 scripts/build_ai_files.py' and commit ai-index.md, llms.txt, llms-full.txt and data/."
             exit 1
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- $files
-          git commit -m "Regenerate AI-readable files (llms.txt, llms-full.txt, data/)"
+          git commit -m "Regenerate AI-readable files (ai-index.md, llms.txt, llms-full.txt, data/)"
           git push origin "HEAD:$BRANCH"
 
           # See the note at the top: re-run the checks on the new commit.

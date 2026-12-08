@@ -185,20 +185,29 @@
   font-weight: 600;
   color: accent(1);
 
+  // One glyph for both arrows: the external-link arrow is the same "\2192"
+  // turned 45 degrees. A literal "\2197" renders as a colour emoji box on
+  // Windows (seen on the live site, 2026-12-08).
   &::after {
-    content: "\00a0\2192";
+    content: "\2192";
     display: inline-block;
+    margin-left: 0.3em;
     transition: transform 0.2s ease;
   }
 
   &.fm-ext::after {
-    content: "\00a0\2197";
+    transform: rotate(-45deg);
   }
 }
 
 .fm-card:hover .fm-card-cta::after,
 .fm-card:focus-within .fm-card-cta::after {
   transform: translateX(3px);
+}
+
+.fm-card:hover .fm-card-cta.fm-ext::after,
+.fm-card:focus-within .fm-card-cta.fm-ext::after {
+  transform: rotate(-45deg) translateX(3px);
 }
 
 .fm-cards .fm-card:hover .fm-card-title,
@@ -405,6 +414,11 @@
   .fm-card:hover .fm-card-cta::after,
   .fm-card:focus-within .fm-card-cta::after {
     transform: none;
+  }
+
+  .fm-card:hover .fm-card-cta.fm-ext::after,
+  .fm-card:focus-within .fm-card-cta.fm-ext::after {
+    transform: rotate(-45deg);
   }
 
   .fm-chat-bot i {

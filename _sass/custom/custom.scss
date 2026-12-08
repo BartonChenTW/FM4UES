@@ -56,3 +56,68 @@
   letter-spacing: 0.02em;
   opacity: 0.7;
 }
+
+// "Where to start" cards on the home page (index.md). Colours are
+// translucent greys plus the scheme's own $link-color, so the cards read in
+// both the light and dark schemes (the toggle swaps whole stylesheets, and
+// this file is compiled into each). The title link's ::after covers the
+// whole card, so the card is clickable while the markup stays one plain
+// link per card -- which is also what scripts/build_ai_files.py turns into
+// Markdown for llms-full.txt.
+.fm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.fm-card {
+  position: relative;
+  padding: 1rem 1.125rem;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 0.5rem;
+  background: rgba(127, 127, 127, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    border-color: $link-color;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    opacity: 0.85;
+  }
+}
+
+.fm-card-icon {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.fm-card-title {
+  font-weight: 600;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-card {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}

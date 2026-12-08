@@ -1,0 +1,105 @@
+name: Build AI-readable files
+
+# Regenerates the machine-readable copies of the notes -- llms.txt,
+# llms-full.txt and data/fm4ues_chunks.jsonl -- with scripts/build_ai_files.py,
+# so they never fall behind the pages they are built from.
+#
+# main is protected (pull request required, required "lychee" check,
+# enforced for admins), so a workflow cannot commit to main directly.
+# Instead the files are kept current on their way into main:
+#
+#   pull_request from a branch of this repository
+#       Regenerate; if anything changed, commit it to the PR branch, so the
+#       regenerated files merge together with the change that caused them.
+#   pull_request from a fork
+#       GITHUB_TOKEN cannot push to a fork, so fail with the command to run.
+#   push to main
+#       Check only. A failure means main's copies are stale (for example a
+#       fork PR merged without regenerating): run this workflow by hand on a
+#       branch, or run the script locally, and open a PR.
+#   workflow_dispatch
+#       On a branch other than main: regenerate and commit, as for a PR.
+#       On main: check only.
+#
+# Loops: paths-ignore skips runs where only the generated files changed, and
+# commits pushed with GITHUB_TOKEN never start workflow runs anyway. That
+# second rule has a side effect: the required "lychee" check would never
+# run on the bot's commit, and the PR could not be merged. So after pushing,
+# this workflow dispatches link-check.yml and site-check.yml on the branch
+# (workflow_dispatch is the one trigger GITHUB_TOKEN may fire); their checks
+# report against the new head commit.
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - llms.txt
+      - llms-full.txt
+      - "data/**"
+  push:
+    branches: [main]
+    paths-ignore:
+      - llms.txt
+      - llms-full.txt
+      - "data/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # commit regenerated files to the PR branch
+  actions: write    # dispatch the check workflows after that commit
+
+concurrency:
+  group: build-ai-files-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # For a PR, check out the branch itself (not the merge commit GitHub
+      # builds by default), so a regenerated commit can be pushed onto it.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate
+        run: python3 scripts/build_ai_files.py
+
+      - name: Commit, or report stale files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          REPO: ${{ github.repository }}
+        run: |
+          files="llms.txt llms-full.txt data"
+          if [ -z "$(git status --porcelain -- $files)" ]; then
+            echo "AI-readable files are up to date."
+            exit 0
+          fi
+          git status --short -- $files
+
+          can_push=false
+          if [ "$EVENT" = "pull_request" ] && [ "$HEAD_REPO" = "$REPO" ]; then can_push=true; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$BRANCH" != "main" ]; then can_push=true; fi
+          if [ "$can_push" != "true" ]; then
+            echo "::error::The AI-readable files are out of date. Run 'python3 scripts/build_ai_files.py' and commit llms.txt, llms-full.txt and data/."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- $files
+          git commit -m "Regenerate AI-readable files (llms.txt, llms-full.txt, data/)"
+          git push origin "HEAD:$BRANCH"
+
+          # See the note at the top: re-run the checks on the new commit.
+          gh workflow run link-check.yml --ref "$BRANCH"
+          gh workflow run site-check.yml --ref "$BRANCH"
+          echo "Committed regenerated files to $BRANCH and re-ran the checks on it."

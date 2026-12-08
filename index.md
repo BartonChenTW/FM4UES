@@ -7,55 +7,109 @@ nav_order: 1
 # Foundation Models for Urban Energy Systems
 {: .fs-9 }
 
-Working notes: what gets simulated, what could be learned, and how one might build it.
+What gets simulated in urban energy systems, what a foundation model could plausibly learn, and how one might build it.
 {: .fs-6 .fw-300 }
 
-[Version {{ site.notes_version }} — {{ site.notes_version_date }}](appendices/c-version-history.html)
-{: .label }
+[Start reading](chapter-1-background/index.html){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Try the playground](https://bartonchentw.github.io/FM4UES-playground/){: .btn .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Ask your AI about the notes](#use-these-notes-with-your-own-ai){: .btn .fs-5 .mb-4 .mb-md-0 }
 
-These are notes from a learning process: written while working out what foundation models could do for urban energy systems, and shared in case they help others doing the same. Every claim cites a checkable source and is open to correction, but nothing here is peer-reviewed.
-{: .fs-4 }
-
-Initiated by [Barton Chen](https://github.com/BartonChenTW) from the [Urban Energy Systems Lab](https://www.empa.ch/web/s313) at [Empa](https://www.empa.ch/) — open for anyone to contribute. See [how to contribute](chapter-6-outlook/6-2-how-to-contribute.html). Most content was drafted and edited with AI assistance under Barton Chen's direction and review.
+[Version {{ site.notes_version }} — {{ site.notes_version_date }}](appendices/c-version-history.html){: .label .label-blue } Open working notes. Every claim cites a checkable source; nothing here is peer-reviewed.
 {: .fs-3 }
 
-Drafted and edited with AI assistance (Claude Opus 5 and Claude Sonnet 5, Anthropic) under Barton Chen's direction and review — see [`CONTRIBUTING.md`](https://github.com/BartonChenTW/FM4UES/blob/main/CONTRIBUTING.md) for how claims are sourced and checked.
-{: .fs-2 }
-
 ---
 
-## How to use this document
+## Where to start
 
-These notes are written for someone who knows urban energy systems well and machine learning less well (or vice versa). They have four jobs:
+<div class="fm-cards">
 
-1. **Map the domain** — what actually gets modelled and simulated in urban energy systems, what mathematical object each task is, and which tools do it.
-2. **Give the FM toolkit** — the conceptual grounding needed to judge any foundation-model proposal, including basic ML concepts for readers without that background.
-3. **Survey the directions** — of all the tasks in the domain, which could plausibly support a [foundation model](appendices/a-glossary.html#foundation-model), broadly and neutrally.
-4. **Work through one case study in depth** — a specific, concrete proposal for a foundation model for multi-carrier [energy hubs](appendices/a-glossary.html#energy-hub).
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">🧭</span>
+    <a class="fm-card-title" href="chapter-1-background/index.html">New here? Chapter 1</a>
+    <p>What an urban energy system contains, and what foundation models are, in plain terms.</p>
+  </div>
 
-**If you read only one page**, read [Choosing a Basic Element](chapter-2-fm-foundations/2-3-choosing-a-basic-element.html) (§2.3) — it gives the criterion for deciding whether a foundation model is viable in a sub-domain at all, before any question of architecture or compute.
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">⭐</span>
+    <a class="fm-card-title" href="chapter-2-fm-foundations/2-3-choosing-a-basic-element.html">The one page to read: §2.3</a>
+    <p>Choosing a basic element: the test for whether a foundation model can work in a sub-domain at all.</p>
+  </div>
 
-The **[proposed development path](chapter-4-directions/4-7-methods-landing.html)** (§4.7) is the notes' own proposal, set apart from the surrounding survey: three tiers of increasing difficulty (single-hub dispatch → multi-hub multi-carrier dispatch → design and sizing optimisation), each with a concrete build path.
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">🛠️</span>
+    <a class="fm-card-title" href="chapter-4-directions/4-7-methods-landing.html">The proposal: §4.7</a>
+    <p>A three-tier development path, from single-hub dispatch to multi-hub networks to design and sizing.</p>
+  </div>
 
-**Prefer hands-on notebooks first?** Try the companion **[FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/)** — three short notebooks running pretrained time-series, tabular, and multimodal foundation models on real energy data against simple baselines.
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">🧪</span>
+    <a class="fm-card-title" href="https://bartonchentw.github.io/FM4UES-playground/">Hands-on playground</a>
+    <p>Four notebook modules that run pretrained foundation models on real energy data against simple baselines.</p>
+  </div>
 
-{: .warning }
-**The field moves fast.** Publication counts on LLM-and-energy alone went from roughly 1 (2022) to 13 (2023) to 128 (2024) to 464 (2025), with 348 already indexed in the first half of 2026 (a Scopus search run 11 July 2026 — query and source in [§1.3](chapter-1-background/1-3-fm-landscape-by-domain.html)). Re-check anything that reads as a landscape or novelty claim before it is used to justify a proposal or paper.
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">🤖</span>
+    <a class="fm-card-title" href="#use-these-notes-with-your-own-ai">Ask your own AI</a>
+    <p>Copy a ready-made prompt: your assistant reads the notes' index, opens the relevant pages and cites them.</p>
+  </div>
 
----
+  <div class="fm-card">
+    <span class="fm-card-icon" aria-hidden="true">🤝</span>
+    <a class="fm-card-title" href="chapter-6-outlook/6-2-how-to-contribute.html">Contribute</a>
+    <p>Corrections, references and new sections are welcome from anyone, through a pull request.</p>
+  </div>
 
-## Contents
+</div>
 
-| Chapter | Page | Covers |
+## How the notes fit together
+
+```mermaid
+flowchart LR
+    C1["1 · Background<br/>UES and FMs in brief"] --> C2["2 · FM toolkit<br/>What makes an FM,<br/>the basic element"]
+    C1 --> C3["3 · The domain<br/>Tasks, data,<br/>energy hubs"]
+    C2 --> C4["4 · Directions<br/>Neutral survey and<br/>a proposed path"]
+    C3 --> C4
+    C4 --> C5["5 · Case study<br/>An FM for multi-carrier<br/>energy hubs"]
+    C5 --> C6["6 · Outlook<br/>Twelve open gaps"]
+```
+
+| | Chapter | Covers |
 | :--- | :--- | :--- |
 | 1 | [Background: UES and FMs](chapter-1-background/index.html) | What the domain is, what FMs are, why the two should meet now |
-| 2 | [Foundation Knowledge of FMs](chapter-2-fm-foundations/index.html) | What makes a model a foundation model; [Choosing a Basic Element](chapter-2-fm-foundations/2-3-choosing-a-basic-element.html); the FM landscape today; ML basics (self-supervision, [transformers](appendices/a-glossary.html#transformer), GNNs, [neural operators](appendices/a-glossary.html#neural-operator)); [multimodal](appendices/a-glossary.html#multimodality) models; [surrogates](appendices/a-glossary.html#surrogate) vs FMs; evaluation criteria for UES FMs |
-| 3 | [Simulation and Optimisation in UES](chapter-3-sim-opt/index.html) | Modelling tasks and their mathematical structure, building simulation data, the energy hub formalism, dispatch and design optimisation, the tool landscape, where cost lives, building retrofit and [whole-life carbon](appendices/a-glossary.html#whole-life-carbon), social dimensions, flexible loads (EV charging, data centres, heat pumps) |
-| 4 | [Directions for FMs in UES](chapter-4-directions/index.html) | A broad, neutral survey: off-the-shelf FMs, building-stock FMs, LLM agents, generative design, screening, a proposed three-tier development path, and a future ecosystem of UES FMs |
-| 5 | [Case Study: A Foundation Model for Multi-Carrier Energy Hubs](chapter-5-case-study/index.html) | One concrete proposal — representation, token schema, module decomposition, a phased roadmap, risks |
-| 6 | [Outlook](chapter-6-outlook/index.html) | Eleven open gaps; how to contribute |
-| — | [Glossary](appendices/a-glossary.html) | Plain-language definitions of every ML term used |
-| — | [Pre-Project Checklist](appendices/b-checklist.html) | Thirteen questions to ask before starting |
-| — | [Version History](appendices/c-version-history.html) | What changed in each version; how to trace changes to a page |
-| — | [Model Index](appendices/d-model-index.html) | Every named model in the notes, with developer and links |
-| — | [Research Institutes](appendices/e-research-institutes.html) | The institutions behind the foundation-model papers the notes cite |
+| 2 | [Foundation Knowledge of FMs](chapter-2-fm-foundations/index.html) | What makes a model a foundation model, choosing a [basic element](appendices/a-glossary.html#basic-element), existing energy FMs, ML basics, [multimodal](appendices/a-glossary.html#multimodality) models, evaluation criteria |
+| 3 | [Simulation and Optimisation in UES](chapter-3-sim-opt/index.html) | Modelling tasks, building simulation data, the [energy hub](appendices/a-glossary.html#energy-hub) formalism, tools, retrofit and [whole-life carbon](appendices/a-glossary.html#whole-life-carbon), social dimensions, flexible loads |
+| 4 | [Directions for FMs in UES](chapter-4-directions/index.html) | A neutral survey of directions, a screen of sub-fields, and the notes' proposed three-tier development path |
+| 5 | [Case Study: A Foundation Model for Multi-Carrier Energy Hubs](chapter-5-case-study/index.html) | One concrete proposal: representation, token schema, modules, roadmap, risks |
+| 6 | [Outlook](chapter-6-outlook/index.html) | Twelve open gaps; how to contribute |
+| — | [Appendices](appendices/index.html) | [Glossary](appendices/a-glossary.html), [pre-project checklist](appendices/b-checklist.html), [version history](appendices/c-version-history.html), [model index](appendices/d-model-index.html), [research institutes](appendices/e-research-institutes.html) |
+
+{: .warning }
+**The field moves fast.** Publications on LLMs and energy alone went from about 1 in 2022 to 464 in 2025 ([§1.3](chapter-1-background/1-3-fm-landscape-by-domain.html)). Re-check any landscape or novelty claim before using it to justify a proposal or paper.
+
+## Use these notes with your own AI
+
+The notes are also published in machine-readable form, regenerated automatically whenever a page changes:
+
+| File | What it is | Use it for |
+| :--- | :--- | :--- |
+| [llms.txt](llms.txt) | An index of every page, with a one-line summary and link for each | Giving an AI that can open links a map of the notes |
+| [llms-full.txt](llms-full.txt) | Every page in reading order, as one clean Markdown file | Uploading to an AI that cannot open links |
+| [fm4ues_chunks.jsonl](https://raw.githubusercontent.com/BartonChenTW/FM4UES/main/data/fm4ues_chunks.jsonl) | One JSON record per section: `id`, `page`, `section`, `url`, `text` | Building your own search or retrieval (RAG) index |
+
+Copy this prompt into your AI assistant and replace the "…" with your question:
+
+```text
+You are helping me understand the FM4UES notes (Foundation Models for
+Urban Energy Systems). First read
+https://bartonchentw.github.io/FM4UES/llms.txt, then open only the pages
+relevant to my question. Answer only from those pages and cite their
+links. If the notes don't cover something, say so. My question: …
+```
+
+{: .note }
+If your AI can't open links, upload [llms-full.txt](llms-full.txt) instead and keep the rest of the prompt. The data files are covered by the repository's [LICENSE](https://github.com/BartonChenTW/FM4UES/blob/main/LICENSE) (CC BY 4.0), the same as the notes: reuse them freely, with attribution.
+
+---
+
+These notes come from a learning process: written while working out what foundation models could do for urban energy systems, and shared in case they help others doing the same. Initiated by [Barton Chen](https://github.com/BartonChenTW) from the [Urban Energy Systems Lab](https://www.empa.ch/web/s313) at [Empa](https://www.empa.ch/), and open for anyone to contribute. Most content was drafted and edited with AI assistance (Claude Opus 5 and Claude Sonnet 5, Anthropic) under Barton Chen's direction and review; see [`CONTRIBUTING.md`](https://github.com/BartonChenTW/FM4UES/blob/main/CONTRIBUTING.md) for how claims are sourced and checked.
+{: .fs-2 }

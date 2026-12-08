@@ -23,40 +23,82 @@ What gets simulated in urban energy systems, what a foundation model could plaus
 
 <div class="fm-cards">
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🧭</span>
-    <a class="fm-card-title" href="chapter-1-background/index.html">New here? Chapter 1</a>
+  <div class="fm-card" style="--accent: 124, 92, 255">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg></span>
+      <span class="fm-card-kicker">Start here</span>
+    </div>
+    <a class="fm-card-title" href="chapter-1-background/index.html">Chapter 1: Background</a>
     <p>What an urban energy system contains, and what foundation models are, in plain terms.</p>
+    <div class="fm-card-visual fm-chips" aria-hidden="true">
+      <span>⚡ Electricity</span><span>🔥 Heat</span><span>❄️ Cooling</span><span>💨 Gas</span>
+    </div>
+    <span class="fm-card-cta" aria-hidden="true">Read Chapter 1</span>
   </div>
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">⭐</span>
-    <a class="fm-card-title" href="chapter-2-fm-foundations/2-3-choosing-a-basic-element.html">The one page to read: §2.3</a>
-    <p>Choosing a basic element: the test for whether a foundation model can work in a sub-domain at all.</p>
+  <div class="fm-card" style="--accent: 232, 89, 12">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>
+      <span class="fm-card-kicker">Key idea</span>
+    </div>
+    <a class="fm-card-title" href="chapter-2-fm-foundations/2-3-choosing-a-basic-element.html">§2.3 Choosing a Basic Element</a>
+    <p>The one page to read: the test for whether a foundation model can work in a sub-domain at all.</p>
+    <div class="fm-card-visual fm-checks" aria-hidden="true">
+      <span>Unambiguous</span><span>Stable</span><span>Composable</span><span>Scale-free</span>
+    </div>
+    <span class="fm-card-cta" aria-hidden="true">Read §2.3</span>
   </div>
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🛠️</span>
-    <a class="fm-card-title" href="chapter-4-directions/4-7-methods-landing.html">The proposal: §4.7</a>
-    <p>A three-tier development path, from single-hub dispatch to multi-hub networks to design and sizing.</p>
+  <div class="fm-card" style="--accent: 9, 146, 104">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span>
+      <span class="fm-card-kicker">The proposal</span>
+    </div>
+    <a class="fm-card-title" href="chapter-4-directions/4-7-methods-landing.html">§4.7 A Proposed Development Path</a>
+    <p>Three tiers of increasing difficulty toward a multi-carrier foundation model, each with a build path.</p>
+    <div class="fm-card-visual fm-steps" aria-hidden="true">
+      <span><b>1</b>Dispatch</span><span><b>2</b>Multi-hub</span><span><b>3</b>Design</span>
+    </div>
+    <span class="fm-card-cta" aria-hidden="true">Read §4.7</span>
   </div>
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🧪</span>
-    <a class="fm-card-title" href="https://bartonchentw.github.io/FM4UES-playground/">Hands-on playground</a>
+  <div class="fm-card" style="--accent: 34, 139, 230">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+      <span class="fm-card-kicker">Hands-on</span>
+    </div>
+    <a class="fm-card-title" href="https://bartonchentw.github.io/FM4UES-playground/">FM4UES Playground</a>
     <p>Four notebook modules that run pretrained foundation models on real energy data against simple baselines.</p>
+    <div class="fm-card-visual fm-spark" aria-hidden="true">
+      <svg viewBox="0 0 200 56" preserveAspectRatio="none"><polygon class="fm-band" points="120,24 135,11 150,17 165,7 180,13 200,4 200,24 180,33 165,27 150,37 135,29"></polygon><line class="fm-now" x1="120" y1="0" x2="120" y2="56" vector-effect="non-scaling-stroke"></line><polyline class="fm-actual" points="0,42 15,35 30,39 45,23 60,28 75,15 90,21 105,31 120,24" vector-effect="non-scaling-stroke"></polyline><polyline class="fm-forecast" points="120,24 135,20 150,27 165,17 180,23 200,14" vector-effect="non-scaling-stroke"></polyline></svg>
+    </div>
+    <span class="fm-card-cta fm-ext" aria-hidden="true">Open the playground</span>
   </div>
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">💬</span>
-    <a class="fm-card-title" href="https://huggingface.co/spaces/bartonchen/FM4UES_chatbot">Chat with the notes</a>
-    <p>Ask questions about the notes in the FM4UES chatbot on Hugging Face. Nothing to set up.</p>
+  <div class="fm-card" style="--accent: 214, 51, 108">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></span>
+      <span class="fm-card-kicker">Ask</span>
+    </div>
+    <a class="fm-card-title" href="https://huggingface.co/spaces/bartonchen/FM4UES_chatbot">FM4UES Chatbot</a>
+    <p>Ask questions about the notes in a chat on Hugging Face. Nothing to set up.</p>
+    <div class="fm-card-visual fm-chat" aria-hidden="true">
+      <span class="fm-chat-user">What is a basic element?</span><span class="fm-chat-bot"><i></i><i></i><i></i></span>
+    </div>
+    <span class="fm-card-cta fm-ext" aria-hidden="true">Open the chatbot</span>
   </div>
 
-  <div class="fm-card">
-    <span class="fm-card-icon" aria-hidden="true">🤖</span>
+  <div class="fm-card" style="--accent: 76, 110, 245">
+    <div class="fm-card-head">
+      <span class="fm-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg></span>
+      <span class="fm-card-kicker">Any assistant</span>
+    </div>
     <a class="fm-card-title" href="#use-these-notes-with-your-own-ai">Use your own AI</a>
     <p>Copy a ready-made prompt: your assistant reads the notes' index, opens the relevant pages and cites them.</p>
+    <div class="fm-card-visual fm-prompt" aria-hidden="true">
+      <span class="fm-prompt-bar"><i></i><i></i><i></i></span><span class="fm-prompt-text">First read ai-index.html, then open only the pages relevant to my question…</span>
+    </div>
+    <span class="fm-card-cta" aria-hidden="true">Get the prompt</span>
   </div>
 
 </div>

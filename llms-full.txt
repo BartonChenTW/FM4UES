@@ -20,27 +20,33 @@ What gets simulated in urban energy systems, what a foundation model could plaus
 
 ## Where to start
 
-🧭
-[New here? Chapter 1](https://bartonchentw.github.io/FM4UES/chapter-1-background/)
+Start here
+
+[Chapter 1: Background](https://bartonchentw.github.io/FM4UES/chapter-1-background/)
 What an urban energy system contains, and what foundation models are, in plain terms.
 
-⭐
-[The one page to read: §2.3](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-3-choosing-a-basic-element.html)
-Choosing a basic element: the test for whether a foundation model can work in a sub-domain at all.
+Key idea
 
-🛠️
-[The proposal: §4.7](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-methods-landing.html)
-A three-tier development path, from single-hub dispatch to multi-hub networks to design and sizing.
+[§2.3 Choosing a Basic Element](https://bartonchentw.github.io/FM4UES/chapter-2-fm-foundations/2-3-choosing-a-basic-element.html)
+The one page to read: the test for whether a foundation model can work in a sub-domain at all.
 
-🧪
-[Hands-on playground](https://bartonchentw.github.io/FM4UES-playground/)
+The proposal
+
+[§4.7 A Proposed Development Path](https://bartonchentw.github.io/FM4UES/chapter-4-directions/4-7-methods-landing.html)
+Three tiers of increasing difficulty toward a multi-carrier foundation model, each with a build path.
+
+Hands-on
+
+[FM4UES Playground](https://bartonchentw.github.io/FM4UES-playground/)
 Four notebook modules that run pretrained foundation models on real energy data against simple baselines.
 
-💬
-[Chat with the notes](https://huggingface.co/spaces/bartonchen/FM4UES_chatbot)
-Ask questions about the notes in the FM4UES chatbot on Hugging Face. Nothing to set up.
+Ask
 
-🤖
+[FM4UES Chatbot](https://huggingface.co/spaces/bartonchen/FM4UES_chatbot)
+Ask questions about the notes in a chat on Hugging Face. Nothing to set up.
+
+Any assistant
+
 [Use your own AI](https://bartonchentw.github.io/FM4UES/#use-these-notes-with-your-own-ai)
 Copy a ready-made prompt: your assistant reads the notes' index, opens the relevant pages and cites them.
 

@@ -333,6 +333,9 @@ def clean(page, config, titles):
     line index a (level, plain text, anchor) tuple."""
     text = render_liquid(page, config, titles)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    # Decorative markup (aria-hidden="true": icons, card previews, arrows)
+    # carries no content, so it is dropped rather than flattened to text.
+    text = re.sub(r'<(div|span|svg)\b[^>]*\baria-hidden="true"[^>]*>.*?</\1>', "", text, flags=re.S)
     src = text.split("\n")
     out, headings, seen, fence, fence_lang = [], {}, {}, None, ""
     for i, line in enumerate(src):

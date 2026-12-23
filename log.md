@@ -39,9 +39,9 @@ Record structural changes, content merges, renamed or moved pages, and decisions
 - `part-6-outlook/` (index + 2 sections, 6.1–6.2) — was `10-open-gaps.md`, plus a new "how to contribute" page.
 - `appendices/` (index + A, B) — was `appendix-a-glossary.md`, `appendix-b-checklist.md`, internal links renumbered throughout.
 
-**Deleted** (fully migrated, verified via a link/content audit before removal): `01-the-domain.md` through `10-open-gaps.md`, `11-references.md` (folded into per-page footnotes + `references/fm-for-ues.bib`; see decision below), `appendix-a-glossary.md`, `appendix-b-checklist.md`, `appendix-c-buildfm-bs2027.md` (moved to private notes, see below), and the entire `add/` directory (`add/FM_for_UES.md`, `add/reference.md`).
+**Deleted** (fully migrated, verified via a link/content audit before removal): `01-the-domain.md` through `10-open-gaps.md`, `11-references.md` (folded into per-page footnotes + `references/fm-for-ues.bib`; see decision below), `appendix-a-glossary.md`, `appendix-b-checklist.md`, the former Appendix C (moved to private notes, see below), and the entire `add/` directory (`add/FM_for_UES.md`, `add/reference.md`).
 
-**Private notes file added**: `notes-concept-paper.md` (excluded from the site build via `_config.yml`), merging the former public `appendix-c-buildfm-bs2027.md` (the BS2027 applied example) with `add/FM_for_UES.md` §7 (concept-paper structure notes) — per the decision that project-specific submission strategy (venue choice, author-list-as-argument, double-blind handling) isn't public-textbook material, even though the reasoning is a useful internal reference.
+**Planning notes separated**: the former Appendix C (an applied example) and `add/FM_for_UES.md` §7 (paper-planning notes) were taken out of the published pages, because project-specific planning isn't public-textbook material.
 
 **Dropped entirely**: `add/reference.md` §8 "Project resources & personal communication" (NEST facility entry and personal-communication citation) and §9 "Notes on using this list in a manuscript" (meta-content about citation practice, judged not worth carrying into the public book — the substance, e.g. arXiv-vs-venue-of-record citation practice, is already reflected in how footnotes were written).
 
@@ -49,11 +49,11 @@ Record structural changes, content merges, renamed or moved pages, and decisions
 
 **References**: extended `references/fm-for-ues.bib` from ~16 to ~22 entries, adding confirmed-metadata entries from `add/reference.md` §5–6 (Geidl & Andersson energy-hub papers ×3, MATPOWER, PyPSA, PGLib-OPF, CESAR-P). Entries marked `[to confirm]` in the original source notes (e.g. TimeGPT, Granite TSPulse/FlowState, several `[to confirm]` author/institution fields) were not added, per the no-fabrication rule. Converted all inline claims across every new page to Markdown footnotes keyed to match `.bib` entries, per `CONTRIBUTING.md`'s convention; verified programmatically that every footnote key used in the text has a corresponding `[^key]:` definition, and that `.bib`/footnote key names agree (one mismatch found and fixed: `cesarp2022` → `orehounig2022cesarp`).
 
-**Redirects**: added `redirect_from:` front matter for all 13 old public URLs (`01-the-domain.html` through `10-open-gaps.html`, `11-references.html`, `appendix-a-glossary.html`, `appendix-b-checklist.html`) pointing to wherever the bulk of that page's content landed. `appendix-c-buildfm-bs2027.html` has no redirect, since its content is now private (a redirect would point to a 404 on the built site).
+**Redirects**: added `redirect_from:` front matter for all 13 old public URLs (`01-the-domain.html` through `10-open-gaps.html`, `11-references.html`, `appendix-a-glossary.html`, `appendix-b-checklist.html`) pointing to wherever the bulk of that page's content landed. The former Appendix C page has no redirect, since its content is now private (a redirect would point to a 404 on the built site).
 
 **Diagrams**: enabled Mermaid via `mermaid: { version: "11.4.1" }` in `_config.yml`. Added diagrams to every Part landing page (1–6 minus 6, appendices — landing pages without a natural "flow" to show were left as lists), the Tier 1→2→3 progression page (§4.9), the roadmap Phase 0→5 flow (§5.1), and the token-schema temporal hierarchy (§5.5) — the two sections flagged in an earlier review as most needing a picture. Per-section illustration for the remaining ~45 pages is logged as open in `TODO.md`.
 
-**`_config.yml`**: removed `add/` from `exclude:` (directory deleted); added `notes-concept-paper.md` to `exclude:`; added the `mermaid:` block.
+**`_config.yml`**: removed `add/` from `exclude:` (directory deleted); added the planning-notes file to `exclude:`; added the `mermaid:` block.
 
 **`index.md`** and **`README.md`**: rewritten tables of contents/structure tables to match the six-Part layout; version label bumped to "2.0" to mark the structural break from v1.1.
 
@@ -67,7 +67,7 @@ Record structural changes, content merges, renamed or moved pages, and decisions
 
 Renamed the top-level structure from "Part" to "Chapter" at Barton's request: directories `part-1-background/` … `part-6-outlook/` → `chapter-1-background/` … `chapter-6-outlook/`; every `title:`/`parent:`/`grand_parent:` front-matter value and every in-text "Part N" reference (breadcrumbs, cross-links, prose) updated to "Chapter N" across all 55 site pages, `index.md`, `README.md`, `CONTRIBUTING.md`, and `TODO.md`. `_config.yml` and `.github/lychee.toml` comments updated to match.
 
-`notes-concept-paper.md`'s own internal "Part 1"/"Part 2" section labels were deliberately left alone — those are that private document's own structure, unrelated to the book's chapters. `log.md` and `outline.md` entries from before today were left as a historical record rather than rewritten.
+The planning-notes file's own internal "Part 1"/"Part 2" section labels were deliberately left alone — those are that private document's own structure, unrelated to the book's chapters. `log.md` and `outline.md` entries from before today were left as a historical record rather than rewritten.
 
 Verified before committing: no remaining `part-N-`/`Part N` references outside the two intentionally-untouched files; every `parent:`/`grand_parent:` value matches its target index page's `title:` exactly; no broken internal `.html` links (re-ran the same link-resolution check used after the original restructure).
 
@@ -483,7 +483,7 @@ Verified: footnote integrity on every page, all footnote names match `.bib` keys
 
 ## 2026-09-29 (new §4.11: a future ecosystem of UES FMs)
 
-**Why.** Picked up the key TODO item: Chapter 4 surveyed directions one at a time and never said how they fit together; the coupling idea lived only in Chapter 5 (Phase 5 hub ↔ grid, D5 flexibility envelope), §4.8's grid-load bridge, and the private concept-paper notes (planned section "Coupling to adjacent FMs" and an "FM ecosystem" figure).
+**Why.** Picked up the key TODO item: Chapter 4 surveyed directions one at a time and never said how they fit together; the coupling idea lived only in Chapter 5 (Phase 5 hub ↔ grid, D5 flexibility envelope), §4.8's grid-load bridge, and the private planning notes (planned section "Coupling to adjacent FMs" and an "FM ecosystem" figure).
 
 **New page** [`chapter-4-directions/4-11-ecosystem.md`](chapter-4-directions/4-9-ecosystem.md), placed last in Chapter 4 as its synthesis (after §4.10, so nothing is renumbered). Argument: basic elements differ by layer (§2.3, §2.4), so expect several FMs connected at interfaces rather than one. Contents: component table by layer with element and status ("the ends exist and the middle does not"); a Mermaid diagram of components and what flows between them; three interface types (physical quantities, shared learned representations, language/tool calls) with their trade-offs, anchored on co-simulation as today's practice; the concrete UES interfaces and what stands behind each; three shapes (one multimodal FM — conditional on a shared element, Aurora as the precedent that shows why; a federation coupled by physical quantities — the near-term default; an orchestrating agent — ChemGraph as precedent, G7 as the obstacle), with the book's reading that they are complementary; ecosystem-level needs (interface schema, uncertainty across interfaces, chain-level evaluation, constraint authority, shared data engines). Labelled as the book's own synthesis.
 
@@ -863,7 +863,7 @@ Section numbers and URLs are unchanged. The only headings that changed are §1.6
 - The units error is fixed: kW versus MWh (power versus energy) became kilowatts versus megawatts.
 - Building-energy accuracy measures now cite Ruiz & Bandera (2017) on the ASHRAE Guideline 14, IPMVP and FEMP calibration guidelines. CV(RMSE) is named only as the measure §4.1's example uses.
 - §4.10.4 drops "CHF 30k/year" and the reviewer framing, and states its scale in words.
-- The "Publication format" subsection (paper strategy) moved to the private `notes-concept-paper.md`, with its text preserved. The §4.10.4 heading and anchor are kept, since §5.3 links to it.
+- The "Publication format" subsection (paper strategy) moved to the private planning notes, with its text preserved. The §4.10.4 heading and anchor are kept, since §5.3 links to it.
 
 **References (bib 152 → 157).** `wang2020rlcontrol`, `zeng2023dlinear`, `ke2017lightgbm`, `chen2016xgboost`, `ruiz2017calibration`.
 
@@ -1281,3 +1281,9 @@ Verified: footnote integrity on every page, all keys in the bib, no duplicates, 
 **Changes.** Added the 3.7 entry to `appendices/c-version-history.md` covering PR #76 (2026-12-05) and PR #77 (2026-12-06), updated `notes_version` and `notes_version_date` in `_config.yml`, updated `README.md` (Version 3.7 / twelve open gaps G1–G12), and set `last_reviewed: 2026-12-06` on Appendix C. Counts: 44 section pages, 367 references, 55 models in `_data/models.yml`, 202 institutions in `_data/institutes.yml`.
 
 **Still to do after merge:** tag the merge commit on `main` and publish GitHub Release `v3.7` via `gh release create v3.7` (`CONTRIBUTING.md`).
+
+## 2026-12-23 (Planning notes removed)
+
+**Why.** The planning-notes file was only excluded from the site build, not from this public repository, and part of it was out of date.
+
+**Changes.** Deleted the file, after moving the parts still worth keeping to a private location. Removed it from `_config.yml`'s `exclude:` list and from `scripts/build_ai_files.py`, and shortened the mentions of it in `TODO.md`, `outline.md` and earlier entries of this log. No published page changed.

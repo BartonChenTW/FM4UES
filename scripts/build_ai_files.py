@@ -48,7 +48,7 @@ OUT_CHUNKS = ROOT / "data" / "fm4ues_chunks.jsonl"
 # by these patterns; EXCLUDE is a second guard in case a pattern widens.
 PUBLISHED = ["index.md", "chapter-*/*.md", "appendices/*.md", "references/*.md"]
 EXCLUDE = {
-    "TODO.md", "log.md", "outline.md", "refs-to-add.md", "notes-concept-paper.md",
+    "TODO.md", "log.md", "outline.md", "refs-to-add.md",
     "diagram-ideas.md", "CONTRIBUTING.md", "README.md", "ai-index.md",
 }
 # Root pages listed under llms.txt's "Optional" section (secondary material).

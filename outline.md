@@ -87,7 +87,7 @@ Private planning file — excluded from the Jekyll site via `_config.yml`.
 |---|---|---|
 | A | Glossary | `appendix-a-glossary` |
 | B | Pre-project checklist | `appendix-b-checklist` |
-| C | Applied example: project notes + writing a concept paper | `appendix-c-buildfm-bs2027`, `add/FM` §7 |
+| C | Applied example: project notes + writing a paper | former Appendix C, `add/FM` §7 |
 | — | References | `11-references` + `add/ref` → merged, cited as footnotes in each chapter, plus master `.bib` in `references/` for Zotero |
 
 ---
@@ -120,6 +120,6 @@ Alternative: keep one file per Part (5 long pages) rather than one file per sect
 
 1. **Granularity:** one page per section (layout above) or one page per Part?
 2. **Numbering:** existing files use mixed numbering (Part I–VII, sections 1–17, plus 6.6 / 7.1 / 11.1 / 13.1…). OK to renumber everything as 1.1, 2.3, … per the new Parts?
-3. **Appendix C / concept-paper notes (`add/FM` §7):** these are specific to one project. Keep them public in an appendix, or move them to a private notes file?
+3. **Appendix C / paper-planning notes (`add/FM` §7):** these are specific to one project. Keep them public in an appendix, or move them to a private notes file?
 4. **`add/ref` §8 "Project resources & personal communication":** probably shouldn't be public. Drop it, or keep it private?
 5. **Part 1.2 "FMs in one page":** want this short intro for UES readers with no ML background?

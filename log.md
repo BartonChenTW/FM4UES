@@ -1287,3 +1287,11 @@ Verified: footnote integrity on every page, all keys in the bib, no duplicates, 
 **Why.** The planning-notes file was only excluded from the site build, not from this public repository, and part of it was out of date.
 
 **Changes.** Deleted the file, after moving the parts still worth keeping to a private location. Removed it from `_config.yml`'s `exclude:` list and from `scripts/build_ai_files.py`, and shortened the mentions of it in `TODO.md`, `outline.md` and earlier entries of this log. No published page changed.
+
+## 2026-12-24 (Paper watch: a monthly list of new papers)
+
+**Why.** Barton asked for a monthly search for new papers that proposes candidates and changes nothing by itself.
+
+**Changes.** New `scripts/paper_watch.py` (standard library only), its settings `scripts/paper_watch.toml` (eight topics from Chapters 2–4), tests without internet in `scripts/test_paper_watch.py`, and the workflow `.github/workflows/paper-watch.yml` (1st of the month and by hand; `contents: read`, `issues: write`). It searches OpenAlex and arXiv without a key and opens one issue with at most 25 papers. Short entry in `CONTRIBUTING.md`. No published page changed; `scripts/` is already excluded from the site and from the AI-readable copies.
+
+**Decisions.** The earlier issues with the label `paper-watch` are the memory, because a workflow cannot commit to `main`. The search looks back 60 days, not 31, because journal papers reach the databases late. Abstracts are quoted from arXiv (CC0) and, for journals, only from papers with a Creative Commons licence that allows adaptations.

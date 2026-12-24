@@ -15,6 +15,7 @@ Items tagged **[Claude]** are suggestions from Claude (2026-09-11), not yet agre
 
 ## Next
 
+- [ ] **Paper watch (2026-12-24): after the first two or three monthly lists, adjust the search words** in `scripts/paper_watch.toml`: which topics brought papers worth ticking, and which only noise?
 - [x] ~~**Van Hentenryck, *Optimization learning* (§4.7.3): check the published version.**~~ **Done 2026-11-16.** The published chapter (De Gruyter 2025, pp. 121–136, doi:10.1515/9783111376776-009) is the same work retitled: its abstract matches the preprint's word for word apart from "trustworthy" in the first sentence (Crossref and OpenAlex). The publisher page and full text were not readable, so the footnote cites the chapter but says the figures were read in the preprint.
 - [x] **Improve the three weakest Chapter 4 sections** (review of 2026-10-02). **Done 2026-10-03**; see log.md.
   1. **§4.7.1 Tier 1.** The oldest page in the chapter, with one footnote in about 1,080 words.

@@ -1,0 +1,101 @@
+# Search words for the monthly list of new papers (scripts/paper_watch.py).
+#
+# How to change it: edit the words between the quotation marks, keep the
+# commas, and commit. Nothing else needs to change.
+#
+# How a paper gets on the list:
+#   1. It has at least one word from list "a" AND one from list "b"
+#      (and one from list "c", if there is one) in its title or abstract.
+#   2. At least one of these words is in the title.
+#   3. It has none of the words in "never", if there is such a list.
+# A word can be several words ("load forecasting"). Capitals, hyphens and a
+# plural "s" at the end do not matter. British and American spellings do:
+# write both.
+#
+# More words in a list find more papers; one more list finds fewer.
+
+look_back_days = 60   # Longer than a month on purpose: journals reach the
+                      # databases late. Papers already listed are left out.
+max_papers = 25       # Longest list.
+max_per_topic = 4     # So that a few busy topics cannot fill the list.
+
+# Places whose uploads nobody has checked, and data or code archives.
+skip_sources = ["Zenodo", "Figshare", "ResearchGate", "OSF Preprints", "Preprints.org"]
+
+
+# ---------------------------------------------------------------- Chapter 2
+
+# General forecasting models such as Chronos-2 or TimesFM (section 2.4.1).
+# A very busy field, so list "b" asks for a link to energy.
+[[topic]]
+name = "Time-series foundation models"
+section = "2.4.1"
+a = ["time series foundation model", "foundation model for time series", "time series forecasting foundation model", "Chronos-2", "TimesFM", "Moirai", "TabPFN-TS"]
+b = ["energy", "electricity", "power system", "building", "heating"]
+
+# Pretrained models for power flow and grid operation (section 2.4.2).
+[[topic]]
+name = "Power-grid foundation models"
+section = "2.4.2"
+a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+b = ["power grid", "power system", "power flow", "electric grid", "distribution grid", "grid operation", "electricity grid"]
+never = ["LLM pre-training", "LLM training", "training workload"]   # the power use of AI itself
+
+# Solar and wind power, and weather models used for energy (section 2.4.3).
+[[topic]]
+name = "Solar, wind and weather foundation models"
+section = "2.4.3"
+a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+b = ["solar power", "photovoltaic", "PV power", "solar forecasting", "solar irradiance", "wind power", "renewable generation", "renewable energy forecasting"]
+never = ["fault classification", "fault detection", "defect", "maximum power point"]   # single panels
+
+# Electricity, heat and cooling demand, smart meters, EV charging and prices
+# (sections 2.4.5 and 3.7).
+[[topic]]
+name = "Load forecasting with foundation models"
+section = "2.4.5"
+a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+b = ["load forecasting", "electricity demand", "energy demand", "smart meter", "heat load", "heat demand", "district heating", "cooling load", "EV charging", "charging demand", "electricity price", "energy consumption forecasting"]
+never = ["UAV", "vessel", "ship", "6G"]
+
+
+# ---------------------------------------------------------------- Chapter 3
+
+# Learned models for dispatch and sizing of multi-energy systems
+# (sections 3.3 and 4.7).
+[[topic]]
+name = "Learned dispatch and design of multi-energy systems"
+section = "3.3"
+a = ["energy hub", "multi-energy system", "integrated energy system", "multi-carrier energy", "multi-energy microgrid", "district energy system"]
+# Not "transformer": it also finds the electrical device. Not "reinforcement
+# learning": it finds many control studies of a single system.
+b = ["surrogate", "graph neural network", "neural operator", "optimization proxy", "optimisation proxy", "learning to optimize", "learning to optimise", "foundation model", "zero-shot", "transfer learning", "physics-informed", "imitation learning", "large language model"]
+never = ["port energy", "loss prevention"]
+
+
+# ---------------------------------------------------------------- Chapter 4
+
+# One model for many buildings or a whole building stock (section 4.2).
+[[topic]]
+name = "Foundation models for buildings and building stocks"
+section = "4.2"
+a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot", "transfer learning"]
+b = ["building energy", "building stock", "building load", "building thermal", "urban building energy", "energy use intensity", "HVAC", "building control", "thermal dynamics", "cross-building"]
+never = ["fault diagnosis", "fault detection", "point cloud"]
+
+# Language models that set up, run or replace energy simulations (section 4.3).
+[[topic]]
+name = "LLM agents for energy modelling"
+section = "4.3"
+a = ["large language model", "LLM", "agentic", "AI agent", "multi-agent framework"]
+b = ["EnergyPlus", "OpenStudio", "Modelica", "building energy model", "building energy modeling", "building energy modelling", "building energy simulation", "urban building energy", "energy system model", "energy system modeling", "energy system modelling", "occupant behavior", "occupant behaviour"]
+never = ["spacecraft", "vehicle dynamics", "chassis"]   # Modelica is used there too
+
+# Models that propose designs: buildings, energy systems, retrofit measures
+# (sections 4.4 and 3.5).
+[[topic]]
+name = "Generative design and retrofit"
+section = "4.4"
+a = ["generative design", "generative model", "diffusion model", "generative AI", "inverse design", "large language model", "LLM", "foundation model"]
+b = ["building retrofit", "energy retrofit", "retrofit measure", "building design", "building envelope", "early-stage design", "energy system design", "district design", "urban design"]
+c = ["energy", "carbon"]

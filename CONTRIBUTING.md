@@ -118,6 +118,21 @@ what make a citation load-bearing rather than decorative. A reference that
 only supports "work exists in this area" is usually better merged into an
 existing sentence than given one of its own.
 
+### Monthly list of new papers
+
+On the 1st of each month, the "Paper watch" workflow searches OpenAlex and
+arXiv for new papers on the topics of the notes and opens one issue with a
+short list, labelled `paper-watch`. It is a source of candidates only: it
+changes no file, and a paper from it still needs everything above and below.
+
+- **Search words:** edit
+  [`scripts/paper_watch.toml`](scripts/paper_watch.toml); it explains itself.
+- **Start it by hand:** Actions → Paper watch → Run workflow, with the number
+  of days to look back.
+- **No repeats:** a list leaves out what is in the bibliography, in
+  `refs-to-add.md`, or on an earlier list. The earlier issues are the memory,
+  so close them when done, but don't delete them or remove their label.
+
 ### Every identifier must resolve
 
 Look each source up before citing it. Do not reconstruct a citation from

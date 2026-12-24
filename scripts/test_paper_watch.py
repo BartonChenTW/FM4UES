@@ -294,7 +294,7 @@ class TheList(unittest.TestCase):
                  for n in range(40)]
         title, body = run(openalex(*works), settings=dict(SETTINGS, max_per_topic=30))
         self.assertIn("(25)", title)
-        self.assertIn("15 weaker matches were left out.", body)
+        self.assertIn("15 more matches were left out.", body)
         self.assertIn("(6)", run(openalex(*works))[0])
 
     def test_papers_that_do_not_fit(self):

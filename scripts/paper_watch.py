@@ -506,7 +506,8 @@ def render(chosen, total, problems, since, today):
         lines.append(f"Papers published {period} that are not yet in the bibliography. "
                      "Tick the ones worth adding; this list changes nothing by itself.\n")
         if total > len(chosen):
-            lines.append(f"{total - len(chosen)} weaker matches were left out.\n")
+            lines.append(f"{total - len(chosen)} more matches were left out. "
+                         "They can come up again while they are recent.\n")
     elif len(failed) == len(DATABASES):
         lines.append("No list this time, because the search failed. "
                      "This does not mean that there are no new papers.\n")

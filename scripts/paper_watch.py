@@ -106,30 +106,42 @@ def md(text, limit=400):
     return re.sub(r":(?=[\w\\+-]+:)", ":" + ZWSP, text)
 
 
+# Letters that are not simply a letter with an accent.
+LETTERS = str.maketrans({"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ı": "i"})
+
+
 def norm_title(text):
-    """Lower-case words of a title, without accents, LaTeX or punctuation."""
-    text = re.sub(r"\\[a-zA-Z]+\s*|[{}\\]", "", clean(text))
+    """Lower-case words of a title or name, without accents, LaTeX or punctuation."""
+    text = clean(text).lower()
+    text = re.sub(r"\\(aa|ae|oe|ss|o|l|i|j)(?![a-z])\s*",             # {\aa}, {\o}
+                  lambda m: m[1].replace("aa", "a"), text)
+    text = re.sub(r"\\(?:[^a-z\s]|[uvhcdbkrt](?![a-z]))\s*", "", text)   # \'e, \v{s}
+    text = re.sub(r"\\[a-z]+\s*|[{}]", "", text)
     text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    text = "".join(c for c in text if not unicodedata.combining(c)).translate(LETTERS)
     return " ".join(re.findall(r"[^\W_]+", text))
 
 
 def norm_doi(text):
-    m = re.search(r"10\.\d{4,9}/\S+", urllib.parse.unquote(str(text or "")))
+    m = re.search(r"10\.\d{4,9}/\S{1,200}(?!\S)", urllib.parse.unquote(str(text or "")))
     return m.group(0).lower().rstrip(".,;") if m else ""
 
 
+# Year and month, then a number: 2507.23147, also in 10.48550/arXiv.2507.23147,
+# but not the end of a journal's DOI such as j.energy.2025.12345.
+ARXIV_ID = r"(?<!\d)(?<!\d\.)(\d\d(?:0[1-9]|1[0-2])\.\d{4,5})(?:v\d+)?(?!\d)"
+
+
 def norm_arxiv(text):
-    m = re.search(r"(?<![\d.])(\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7})(?:v\d+)?(?!\d)",
-                  str(text or ""))
-    return m.group(1) if m else ""
+    m = re.search(ARXIV_ID + r"|\b([a-z-]{2,20}(?:\.[A-Z]{2})?/\d{7})(?!\d)", str(text or ""))
+    return m[1] or m[2] if m else ""
 
 
 def identifiers(doi, arxiv):
     """(DOI, arXiv id); arXiv's own DOIs, 10.48550/arXiv.…, count as an id."""
     doi, arxiv = norm_doi(doi), norm_arxiv(arxiv)
     if doi.startswith("10.48550/arxiv."):
-        return "", arxiv or norm_arxiv(doi.removeprefix("10.48550/arxiv."))
+        return "", arxiv or norm_arxiv(doi)
     return doi, arxiv
 
 
@@ -138,9 +150,8 @@ def on_arxiv(venue):
 
 
 def surname(author):
-    author = clean(author)
-    last = author.split(",")[0] if "," in author else author.split(" ")[-1]
-    return norm_title(last)
+    """The last word of the surname: "Van Hentenryck, P." is "P. Van Hentenryck"."""
+    return norm_title(clean(author).split(",")[0]).split(" ")[-1]
 
 
 def iso(date):
@@ -190,30 +201,49 @@ def any_of(words, prefix=""):
     return "(" + " OR ".join(f'{prefix}"{word}"' for word in words) + ")"
 
 
+def pages(database, address, read):
+    """Every paper of one search, newest first.
+
+    A page that is incomplete or unreadable is asked for once more. The servers
+    sometimes send an error, or too few papers, as if all were well."""
+    for page in range(MAX_PAGES):
+        for _ in range(2):
+            try:
+                total, papers, complete = read(fetch(database, address(page)))
+                if complete and len(papers) >= min(total - page * PAGE_SIZE, PAGE_SIZE):
+                    break
+                problem = "an incomplete answer"
+            except (ValueError, KeyError, TypeError, AttributeError, ET.ParseError) as error:
+                problem = f"an answer in an unexpected form, {type(error).__name__}"
+        else:
+            raise SearchError(problem)
+        yield from papers
+        if (page + 1) * PAGE_SIZE >= total:
+            return
+    raise SearchError(f"{total} results, only the newest {MAX_PAGES * PAGE_SIZE} were read: "
+                      "the search words are too wide")
+
+
 def search_openalex(topic, since, until):
     query = " AND ".join(any_of(words) for words in word_lists(topic))
-    for page in range(1, MAX_PAGES + 1):
-        raw = fetch("OpenAlex", "https://api.openalex.org/works?" + urllib.parse.urlencode({
+    if topic.get("never"):   # here too, for abstracts that only OpenAlex can read
+        query += " NOT " + any_of(topic["never"])
+
+    def address(page):
+        return "https://api.openalex.org/works?" + urllib.parse.urlencode({
             "search.title_and_abstract": query,
             "filter": f"from_publication_date:{iso(since)},"
                       f"to_publication_date:{iso(until + dt.timedelta(days=180))},"
                       f"type:{OPENALEX_TYPES},is_retracted:false",
             "select": "id,doi,title,publication_date,language,primary_location,"
                       "locations,authorships,abstract_inverted_index",
-            "per_page": PAGE_SIZE, "page": page}))
-        try:
-            data = json.loads(raw)
-            total = data["meta"]["count"]
-            papers = [read_openalex(work) for work in data["results"]]
-        except (ValueError, KeyError, TypeError, AttributeError) as error:
-            raise SearchError(f"an answer in an unexpected form, {type(error).__name__}")
-        if data["meta"].get("timed_out"):
-            raise SearchError("only part of the results in time")
-        yield from papers
-        if page * PAGE_SIZE >= total:
-            return
-    raise SearchError(f"{total} results, only the first {MAX_PAGES * PAGE_SIZE} were read: "
-                      "the search words are too wide")
+            "sort": "publication_date:desc", "per_page": PAGE_SIZE, "page": page + 1})
+
+    def read(raw):
+        data = json.loads(raw)
+        return (data["meta"]["count"], [read_openalex(work) for work in data["results"]],
+                not data["meta"].get("timed_out"))
+    return pages("OpenAlex", address, read)
 
 
 def read_openalex(work):
@@ -243,25 +273,18 @@ ATOM = {"a": "http://www.w3.org/2005/Atom", "x": "http://arxiv.org/schemas/atom"
 def search_arxiv(topic, since, until):
     query = " AND ".join(any_of(words, "all:") for words in word_lists(topic))
     query += f" AND submittedDate:[{since:%Y%m%d}0000 TO {until:%Y%m%d}2359]"
-    for page in range(MAX_PAGES):
-        raw = fetch("arXiv", "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({
+
+    def address(page):
+        return "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({
             "search_query": query, "sortBy": "submittedDate", "sortOrder": "descending",
-            "start": page * PAGE_SIZE, "max_results": PAGE_SIZE}))
-        try:
-            feed = ET.fromstring(raw)
-            total = int(feed.findtext("o:totalResults", None, ATOM))
-            papers = [read_arxiv(entry) for entry in feed.findall("a:entry", ATOM)]
-        except (ET.ParseError, ValueError, TypeError) as error:
-            raise SearchError(f"an answer in an unexpected form, {type(error).__name__}")
-        # arXiv reports some errors, and now and then a hiccup, as a normal page.
-        if len(papers) < min(total - page * PAGE_SIZE, PAGE_SIZE) or \
-                any(not paper["arxiv"] for paper in papers):
-            raise SearchError("an incomplete answer")
-        yield from papers
-        if (page + 1) * PAGE_SIZE >= total:
-            return
-    raise SearchError(f"{total} results, only the first {MAX_PAGES * PAGE_SIZE} were read: "
-                      "the search words are too wide")
+            "start": page * PAGE_SIZE, "max_results": PAGE_SIZE})
+
+    def read(raw):
+        feed = ET.fromstring(raw)
+        papers = [read_arxiv(entry) for entry in feed.findall("a:entry", ATOM)]
+        return (int(feed.findtext("o:totalResults", None, ATOM)), papers,
+                all(paper["arxiv"] for paper in papers))
+    return pages("arXiv", address, read)
 
 
 def read_arxiv(entry):
@@ -289,12 +312,13 @@ def match(topic, paper):
     """(score, matched words), or None if the paper does not fit the topic."""
     title, whole = paper["title"], paper["title"] + " . " + paper["abstract"]
     score, found, in_title = 0, [], False
-    for words in word_lists(topic):
+    for number, words in enumerate(word_lists(topic)):
         hits = [word for word in words if has(word, whole)]
         title_hits = [word for word in hits if has(word, title)]
         # Some publishers let OpenAlex search an abstract but not pass it on.
-        # Then the title must carry the match, and OpenAlex vouches for the rest.
-        if not hits and paper["abstract"]:
+        # Then the title must name the method (list a); OpenAlex vouches for
+        # the other lists.
+        if not hits and (paper["abstract"] or number == 0):
             return None
         in_title = in_title or bool(title_hits)
         found += title_hits + [word for word in hits if word not in title_hits]
@@ -310,8 +334,8 @@ def match(topic, paper):
 
 def keys(paper):
     """What a paper is recognised by."""
-    title = norm_title(paper["title"])
-    first = surname(paper["authors"][0]) if paper["authors"] else ""
+    title = norm_title(paper["title"])[:200]
+    first = surname(paper["authors"][0])[:50] if paper["authors"] else ""
     return {kind + value for kind, value in
             (("doi:", paper["doi"]), ("arxiv:", paper["arxiv"]), ("title:", title),
              ("work:", f"{first}|{title}" if first else "")) if value}
@@ -370,10 +394,16 @@ def bib_papers(text):
 
 
 def keys_in_notes(text):
-    """Identifiers in a Markdown file such as refs-to-add.md."""
-    found = {"doi:" + norm_doi(m) for m in re.findall(r"10\.\d{4,9}/[^\s<>`|]+", text)}
-    found |= {"doi:" + key[4:].rstrip(")]*") for key in found}
-    return found | {"arxiv:" + m for m in re.findall(r"(?<![\d.])\d{4}\.\d{4,5}(?!\d)", text)}
+    """Identifiers and cited titles in a Markdown file such as refs-to-add.md."""
+    found = {"arxiv:" + number for number in re.findall(ARXIV_ID, text)}
+    for text_doi in re.findall(r"10\.\d{4,9}/[^\s<>`|]+", text):
+        for form in (text_doi, text_doi.rstrip(")]*.,;")):
+            doi, arxiv = identifiers(form, "")
+            found.add("doi:" + doi if doi else "arxiv:" + arxiv)
+    # A title counts only where it is cited, "(2025). Title. *Journal*": its
+    # words can also occur in an ordinary sentence.
+    return found | {"title:" + norm_title(title)[:200] for title in
+                    re.findall(r"\(\d{4}[a-z]?\)\.\s+(.+?)[.?!]\s", text)}
 
 
 SEEN_RE = re.compile(r"<!-- paper-watch seen: (\S*) -->")
@@ -396,7 +426,7 @@ def keys_in_issues(issues):
 
 # ------------------------------------------------------------------ the list
 
-def collect(settings, since, until, known, notes_text):
+def collect(settings, since, until, known):
     """(papers that fit and are new, problems, numbers for the log)"""
     fitting, problems, log = [], [], []
     skip = [name.lower() for name in settings.get("skip_sources", [])]
@@ -422,8 +452,7 @@ def collect(settings, since, until, known, notes_text):
             fits.setdefault(key, []).extend(paper["fits"])
     papers = []
     for paper in merge(fitting):
-        if same(paper["keys"], known) or \
-                (len(norm_title(paper["title"])) > 25 and norm_title(paper["title"]) in notes_text):
+        if same(paper["keys"], known):
             continue
         paper["score"], paper["section"], paper["topic"], paper["words"] = max(
             (fit for key in paper["keys"] for fit in fits.get(key, [])), key=lambda fit: fit[0])
@@ -466,7 +495,7 @@ def chapter_title(number):
     return f"Chapter {number}"
 
 
-def render_paper(paper, with_quote=True):
+def render_paper(paper, with_quote):
     if paper["doi"]:
         url = "https://doi.org/" + urllib.parse.quote(paper["doi"], safe="/.:;-")
     elif paper["arxiv"]:
@@ -490,7 +519,17 @@ def render_paper(paper, with_quote=True):
 
 
 def render(chosen, total, problems, since, today):
-    """(title, body) of the issue."""
+    """(title, body) of the issue. If it is too long for GitHub, the quotes go
+    first, then the weakest papers."""
+    title, body = compose(chosen, total, problems, since, today, True)
+    for count in range(len(chosen), -1, -1):
+        if len(body) <= MAX_BODY:
+            break
+        title, body = compose(chosen[:count], total, problems, since, today, False)
+    return title, body
+
+
+def compose(chosen, total, problems, since, today, with_quotes):
     failed = sorted({database for database, _, _ in problems})
     number = str(len(chosen))
     if len(failed) == len(DATABASES) and not chosen:
@@ -515,22 +554,17 @@ def render(chosen, total, problems, since, today):
         lines.append(f"Nothing new was found {period}"
                      + (" in the part of the search that worked" if failed else "") + ".\n")
 
-    def body(with_quotes):
-        parts = list(lines)
-        for number in sorted({paper["section"].split(".")[0] for paper in chosen}):
-            parts.append(f"## {chapter_title(number)}\n")
-            parts += [render_paper(paper, with_quotes) for paper in chosen
-                      if paper["section"].split(".")[0] == number]
-        parts.append("---\nData from [OpenAlex](https://openalex.org) (CC0) and "
-                     "[arXiv](https://arxiv.org). Thank you to arXiv for use of its open access "
-                     "interoperability. Abstracts are quoted only where their licence allows it. "
-                     "Change the search words in `scripts/paper_watch.toml`.\n")
-        if chosen:
-            parts.append(seen_comment(chosen))
-        return "\n".join(parts) + "\n"
-
-    text = body(True)
-    return title, text if len(text) <= MAX_BODY else body(False)
+    for number in sorted({paper["section"].split(".")[0] for paper in chosen}):
+        lines.append(f"## {chapter_title(number)}\n")
+        lines += [render_paper(paper, with_quotes) for paper in chosen
+                  if paper["section"].split(".")[0] == number]
+    lines.append("---\nData from [OpenAlex](https://openalex.org) (CC0) and "
+                 "[arXiv](https://arxiv.org). Thank you to arXiv for use of its open access "
+                 "interoperability. Abstracts are quoted only where their licence allows it. "
+                 "Change the search words in `scripts/paper_watch.toml`.\n")
+    if chosen:
+        lines.append(seen_comment(chosen))
+    return title, "\n".join(lines) + "\n"
 
 
 def main():
@@ -547,15 +581,14 @@ def main():
     today = dt.datetime.now(dt.timezone.utc).date()
     since = today - dt.timedelta(days=days)
 
-    notes = REFS_TO_ADD.read_text(encoding="utf-8")
-    known = keys_in_notes(notes)
+    known = keys_in_notes(REFS_TO_ADD.read_text(encoding="utf-8"))
     for paper in bib_papers(BIB.read_text(encoding="utf-8")):
         known |= keys(paper)
     earlier = json.loads(args.earlier.read_text(encoding="utf-8")) if args.earlier else []
     known |= keys_in_issues(earlier)
     print(f"Known: {len(known)} identifiers and titles, {len(earlier)} earlier lists")
 
-    papers, problems, log = collect(settings, since, today, known, norm_title(notes))
+    papers, problems, log = collect(settings, since, today, known)
     chosen = choose(papers, settings)
     title, body = render(chosen, len(papers), problems, since, today)
     args.out.mkdir(parents=True, exist_ok=True)

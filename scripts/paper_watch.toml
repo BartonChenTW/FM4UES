@@ -4,9 +4,11 @@
 # commas, and commit. Nothing else needs to change.
 #
 # How a paper gets on the list:
-#   1. It has at least one word from list "a" AND one from list "b"
-#      (and one from list "c", if there is one) in its title or abstract.
-#   2. At least one of these words is in the title.
+#   1. It has at least one word from list "a" (the method) AND one from list
+#      "b" (the field of use), and one from list "c", if there is one, in its
+#      title or abstract.
+#   2. At least one of these words is in the title. If the abstract is not
+#      public, this must be a word from list "a".
 #   3. It has none of the words in "never", if there is such a list.
 # A word can be several words ("load forecasting"). Capitals, hyphens and a
 # plural "s" at the end do not matter. British and American spellings do:
@@ -31,13 +33,13 @@ skip_sources = ["Zenodo", "Figshare", "ResearchGate", "OSF Preprints", "Preprint
 name = "Time-series foundation models"
 section = "2.4.1"
 a = ["time series foundation model", "foundation model for time series", "time series forecasting foundation model", "Chronos-2", "TimesFM", "Moirai", "TabPFN-TS"]
-b = ["energy", "electricity", "power system", "building", "heating"]
+b = ["energy", "electricity", "power system", "buildings", "building energy", "building load", "building control", "heating"]
 
 # Pretrained models for power flow and grid operation (section 2.4.2).
 [[topic]]
 name = "Power-grid foundation models"
 section = "2.4.2"
-a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+a = ["foundation model", "pretrained", "pre-trained", "pretraining", "pre-training", "zero-shot"]
 b = ["power grid", "power system", "power flow", "electric grid", "distribution grid", "grid operation", "electricity grid"]
 never = ["LLM pre-training", "LLM training", "training workload"]   # the power use of AI itself
 
@@ -45,16 +47,24 @@ never = ["LLM pre-training", "LLM training", "training workload"]   # the power 
 [[topic]]
 name = "Solar, wind and weather foundation models"
 section = "2.4.3"
-a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+a = ["foundation model", "pretrained", "pre-trained", "pretraining", "pre-training", "zero-shot"]
 b = ["solar power", "photovoltaic", "PV power", "solar forecasting", "solar irradiance", "wind power", "renewable generation", "renewable energy forecasting"]
 never = ["fault classification", "fault detection", "defect", "maximum power point"]   # single panels
+
+# Models that read tables, such as TabPFN (section 2.4.4). They are used in
+# every science, so not "energy" alone: it also finds nuclear physics.
+[[topic]]
+name = "Tabular foundation models"
+section = "2.4.4"
+a = ["tabular foundation model", "TabPFN", "TabICL", "prior-data fitted network"]
+b = ["electricity", "energy consumption", "energy system", "energy forecasting", "energy time series", "building energy", "load forecasting", "power system", "power grid", "heating load", "cooling load", "district heating", "photovoltaic", "solar power", "wind power"]
 
 # Electricity, heat and cooling demand, smart meters, EV charging and prices
 # (sections 2.4.5 and 3.7).
 [[topic]]
 name = "Load forecasting with foundation models"
 section = "2.4.5"
-a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot"]
+a = ["foundation model", "pretrained", "pre-trained", "pretraining", "pre-training", "zero-shot"]
 b = ["load forecasting", "electricity demand", "energy demand", "smart meter", "heat load", "heat demand", "district heating", "cooling load", "EV charging", "charging demand", "electricity price", "energy consumption forecasting"]
 never = ["UAV", "vessel", "ship", "6G"]
 
@@ -66,11 +76,28 @@ never = ["UAV", "vessel", "ship", "6G"]
 [[topic]]
 name = "Learned dispatch and design of multi-energy systems"
 section = "3.3"
-a = ["energy hub", "multi-energy system", "integrated energy system", "multi-carrier energy", "multi-energy microgrid", "district energy system"]
 # Not "transformer": it also finds the electrical device. Not "reinforcement
 # learning": it finds many control studies of a single system.
-b = ["surrogate", "graph neural network", "neural operator", "optimization proxy", "optimisation proxy", "learning to optimize", "learning to optimise", "foundation model", "zero-shot", "transfer learning", "physics-informed", "imitation learning", "large language model"]
+a = ["surrogate", "graph neural network", "neural operator", "optimization proxy", "optimisation proxy", "learning to optimize", "learning to optimise", "foundation model", "zero-shot", "transfer learning", "physics-informed", "imitation learning", "large language model"]
+b = ["energy hub", "multi-energy system", "integrated energy system", "multi-carrier energy", "multi-energy microgrid", "district energy system"]
 never = ["port energy", "loss prevention"]
+
+# Heat pumps, homes and buildings that shift their demand (section 3.7). Not
+# "machine learning": it finds many papers that only mention demand response.
+[[topic]]
+name = "Learned control of flexible demand in buildings"
+section = "3.7"
+a = ["foundation model", "pretrained", "pre-trained", "zero-shot", "large language model", "LLM", "reinforcement learning"]
+b = ["demand response", "demand flexibility", "demand-side flexibility", "energy flexibility", "load flexibility", "flexible load", "thermal flexibility", "virtual battery", "heat pump"]
+c = ["building", "residential", "household", "home energy", "HVAC", "district heating"]
+
+# Data centres that adapt to the grid (section 3.7). Here list "a" is not a
+# method: the notes follow this field although little of it is learned yet.
+[[topic]]
+name = "Data centres as flexible loads"
+section = "3.7"
+a = ["data center", "data centre", "datacenter"]
+b = ["demand response", "demand flexibility", "power flexibility", "load flexibility", "grid flexibility", "flexible load", "load shifting"]
 
 
 # ---------------------------------------------------------------- Chapter 4
@@ -79,8 +106,8 @@ never = ["port energy", "loss prevention"]
 [[topic]]
 name = "Foundation models for buildings and building stocks"
 section = "4.2"
-a = ["foundation model", "pretrained model", "pre-trained model", "pretraining", "pre-training", "zero-shot", "transfer learning"]
-b = ["building energy", "building stock", "building load", "building thermal", "urban building energy", "energy use intensity", "HVAC", "building control", "thermal dynamics", "cross-building"]
+a = ["foundation model", "pretrained", "pre-trained", "pretraining", "pre-training", "zero-shot", "few-shot", "cross-building"]
+b = ["building energy", "building stock", "building load", "building thermal", "urban building energy", "energy use intensity", "HVAC", "building control"]
 never = ["fault diagnosis", "fault detection", "point cloud"]
 
 # Language models that set up, run or replace energy simulations (section 4.3).
@@ -97,5 +124,5 @@ never = ["spacecraft", "vehicle dynamics", "chassis"]   # Modelica is used there
 name = "Generative design and retrofit"
 section = "4.4"
 a = ["generative design", "generative model", "diffusion model", "generative AI", "inverse design", "large language model", "LLM", "foundation model"]
-b = ["building retrofit", "energy retrofit", "retrofit measure", "building design", "building envelope", "early-stage design", "energy system design", "district design", "urban design"]
+b = ["building retrofit", "energy retrofit", "retrofit measure", "building design", "building envelope", "early-stage building design", "energy system design", "district design", "urban design"]
 c = ["energy", "carbon"]

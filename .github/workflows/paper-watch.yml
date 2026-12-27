@@ -1,0 +1,74 @@
+name: Paper watch
+
+# Once a month, searches OpenAlex and arXiv for new papers on the topics in
+# scripts/paper_watch.toml and opens one issue with a short list. It changes
+# no file in this repository.
+#
+# Earlier lists are the memory: every issue with the label "paper-watch",
+# open or closed, is read first, and its papers are left out. Closing such an
+# issue is fine; deleting it, or removing its label, forgets its papers.
+#
+# Titles and abstracts come from outside. They travel only inside body.md,
+# never through a shell variable or an expression, and paper_watch.py has
+# already made them plain text. The issue's title holds only the month and
+# a number.
+
+on:
+  schedule:
+    # The 1st of the month, 05:37 UTC. Full hours are GitHub's busiest.
+    - cron: "37 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many days to look back (1 to 365)"
+        required: true
+        default: "60"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: paper-watch
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120   # usually a few minutes; more when a database is busy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the script (no internet)
+        run: python3 scripts/test_paper_watch.py
+
+      # If this fails, the run stops here: without the earlier lists the new
+      # one would repeat them.
+      - name: Read the earlier lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create paper-watch --force --color 1D76DB --description "Monthly list of new papers"
+          gh issue list --label paper-watch --state all --limit 1000 --json body > "$RUNNER_TEMP/earlier.json"
+
+      - name: Search
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          python3 scripts/paper_watch.py ${DAYS:+--days "$DAYS"} \
+            --earlier "$RUNNER_TEMP/earlier.json" --out "$RUNNER_TEMP/list"
+
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh issue create --label paper-watch \
+            --title "$(cat "$RUNNER_TEMP/list/title.txt")" \
+            --body-file "$RUNNER_TEMP/list/body.md"

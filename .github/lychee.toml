@@ -241,6 +241,18 @@ exclude = [
   # DataCite: Nouvel, Brassel, Bruse, Duminil, Coors et al., SimStadt,
   # CISBAT 2015, pp. 889-894 (section 3.4).
   '^https://doi\.org/10\.5075/epfl-cisbat2015-889-894$',
+  # Springer Nature (DOI prefixes 10.1007 Springer, 10.1038 Nature and
+  # 10.1186 SpringerOpen) answers 503 Service Unavailable for every link:
+  # to GitHub's runners on 2026-12-24 (PR #83), and to a normal client on
+  # 2026-12-24 and 2026-12-27. The same links passed on 2026-12-23, and
+  # the home pages of nature.com and link.springer.com answer 503 too, so
+  # these are not missing pages. All 19 DOIs with these prefixes in the
+  # book were checked against the Crossref API on 2026-12-27: title,
+  # authors, journal and year fit the text (two are cited by the title of
+  # their preprint). While this is here, a new DOI with one of these
+  # prefixes is not checked, so look it up by hand.
+  # Temporary: remove this entry when the sites answer again.
+  '^https://doi\.org/10\.(1007|1038|1186)/',
 ]
 
 # Skip files that aren't meant to be checked as published pages.
